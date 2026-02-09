@@ -8,10 +8,8 @@ namespace ApgarCodeScoringTool.Analysers;
 
 public class CyclomaticComplexityAnalyser : ICodeAnalyser
 {
-    // Best practice thresholds based on McCabe and industry standards
-    private const int ExcellentThreshold = 7;   // Low risk, simple
-    private const int AcceptableThreshold = 15; // Moderate risk
-    // Above 15 = High risk, needs refactoring
+    private const int ExcellentThreshold = 7;
+    private const int AcceptableThreshold = 15;
 
     public string AnalyserName => "Cyclomatic Complexity";
 
@@ -88,22 +86,20 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
             var currentChar = content[i];
             var nextChar = i + 1 < content.Length ? content[i + 1] : '\0';
 
-            // Handle multi-line comments
             if (!inString && currentChar == '/' && nextChar == '*')
             {
                 inMultiLineComment = true;
-                i++; // Skip the '*'
+                i++;
                 continue;
             }
 
             if (inMultiLineComment && currentChar == '*' && nextChar == '/')
             {
                 inMultiLineComment = false;
-                i++; // Skip the '/'
+                i++;
                 continue;
             }
 
-            // Handle single-line comments
             if (!inString && currentChar == '/' && nextChar == '/')
             {
                 inSingleLineComment = true;
@@ -117,7 +113,6 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
                 continue;
             }
 
-            // Handle strings
             if (currentChar == '"' && previousChar != '\\')
             {
                 inString = !inString;
@@ -125,7 +120,6 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
                 continue;
             }
 
-            // Only add characters that are not in comments or strings
             if (!inString && !inSingleLineComment && !inMultiLineComment)
             {
                 result.Append(currentChar);
@@ -142,18 +136,15 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
         if (string.IsNullOrEmpty(content) || string.IsNullOrEmpty(keyword))
             return 0;
 
-        int count = 0;
-        int position = 0;
+        var count = 0;
+        var position = 0;
 
-        // Use word boundary checking to avoid false positives
-        // e.g., "differentiate" shouldn't match "if"
         while ((position = content.IndexOf(keyword, position, StringComparison.Ordinal)) != -1)
         {
-            // Check if it's a standalone keyword (not part of another word)
-            bool isWordStart = position == 0 ||
-                               !char.IsLetterOrDigit(content[position - 1]);
-            bool isWordEnd = position + keyword.Length >= content.Length ||
-                             !char.IsLetterOrDigit(content[position + keyword.Length]);
+            var isWordStart = position == 0 ||
+                              !char.IsLetterOrDigit(content[position - 1]);
+            var isWordEnd = position + keyword.Length >= content.Length ||
+                            !char.IsLetterOrDigit(content[position + keyword.Length]);
 
             if (isWordStart && isWordEnd)
             {
@@ -170,7 +161,6 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
     {
         return complexity switch
         {
-            // Best practices: ≤7 excellent, ≤15 acceptable, >15 needs refactoring
             <= ExcellentThreshold => 2,
             <= AcceptableThreshold => 1,
             _ => 0
