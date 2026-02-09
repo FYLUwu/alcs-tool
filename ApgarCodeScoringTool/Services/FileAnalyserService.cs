@@ -1,30 +1,34 @@
 ﻿using System.Text;
 using ApgarCodeScoringTool.Analysers;
+using ApgarCodeScoringTool.Builders;
+using ApgarCodeScoringTool.Models;
 
 namespace ApgarCodeScoringTool.Services;
 
 public class FileAnalyserService : IFileAnalyserService
 {
-    private readonly IFilePathService _filePathService;
     private readonly IEnumerable<ICodeAnalyser> _analysers;
+    private readonly IAnalysisReportBuilder _analysisReportBuilder;
 
     // ReSharper disable once ConvertToPrimaryConstructor
-    public FileAnalyserService(IFilePathService filePathService, IEnumerable<ICodeAnalyser> analysers)
+    public FileAnalyserService(IEnumerable<ICodeAnalyser> analysers, IAnalysisReportBuilder analysisReportBuilder)
     {
-        _filePathService = filePathService;
         _analysers = analysers;
+        _analysisReportBuilder = analysisReportBuilder;
     }
 
     public string Analyse(string[] filePath)
     {
-        var report = 0;
+        List<AnalysisResult> results = [];
 
         foreach (var analyser in _analysers)
         {
             var result = analyser.Analyse(filePath.First());
-            report = result.Score;
+            results.Add(result);
         }
 
-        return report.ToString();
+        var report = _analysisReportBuilder.Build(results);
+
+        return report;
     }
 }

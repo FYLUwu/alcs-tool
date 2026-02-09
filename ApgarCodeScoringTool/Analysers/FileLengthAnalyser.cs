@@ -7,7 +7,7 @@ public class FileLengthAnalyser : ICodeAnalyser
     private const int ExcellentThreshold = 200;
     private const int GoodThreshold = 500;
 
-    public string AnalyserName => "FileLengthAnalyser";
+    public string AnalyserName => "LoC";
 
     public AnalysisResult Analyse(string filePath)
     {
