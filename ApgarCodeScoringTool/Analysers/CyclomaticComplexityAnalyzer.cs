@@ -1,6 +1,4 @@
-﻿// Analyzers/CyclomaticComplexityAnalyzer.cs
-
-using System.Text;
+﻿using System.Text;
 using ApgarCodeScoringTool.Models;
 using ApgarCodeScoringTool.Services;
 

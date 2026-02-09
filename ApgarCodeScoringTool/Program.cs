@@ -31,8 +31,8 @@ public abstract class Program
         services.AddSingleton<IFileAnalyserService, FileAnalyserService>();
         services.AddSingleton<IFilePathService, FilePathService>();
 
-        services.AddTransient<ICodeAnalyser, FileLengthAnalyser>();
-        services.AddTransient<ICodeAnalyser, CyclomaticComplexityAnalyser>();
         services.AddTransient<ICodeAnalyser, CohesionAnalyser>();
+        services.AddTransient<ICodeAnalyser, CyclomaticComplexityAnalyser>();
+        services.AddTransient<ICodeAnalyser, FileLengthAnalyser>();
     }
 }

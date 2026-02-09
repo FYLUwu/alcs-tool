@@ -10,7 +10,6 @@ public class FileAnalyserService : IFileAnalyserService
     private readonly IAnalysisReportBuilder _analysisReportBuilder;
     private readonly IFilePathService _filePathService;
 
-    // ReSharper disable once ConvertToPrimaryConstructor
     public FileAnalyserService(IEnumerable<ICodeAnalyser> analysers, IAnalysisReportBuilder analysisReportBuilder,
         IFilePathService filePathService)
     {
