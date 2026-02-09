@@ -1,4 +1,5 @@
-﻿using ApgarCodeScoringTool.Services;
+﻿using ApgarCodeScoringTool.Analysers;
+using ApgarCodeScoringTool.Services;
 using ApgarCodeScoringTool.UI;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -25,6 +26,12 @@ public abstract class Program
         services.AddSingleton(args);
         services.AddSingleton<IApp, App>();
         services.AddSingleton<IFileAnalyserService, FileAnalyserService>();
+        services.AddSingleton<IFilePathService, FilePathService>();
         services.AddSingleton<IConsoleUi, ConsoleUi>();
+
+        services.AddTransient<ICodeAnalyser, FileLengthAnalyser>();
+        // services.AddTransient<ICodeAnalyzer, CyclomaticComplexityAnalyzer>();
+        // services.AddTransient<ICodeAnalyzer, NamingConventionAnalyzer>();
+        // services.AddTransient<ICodeAnalyzer, MethodLengthAnalyzer>();
     }
 }

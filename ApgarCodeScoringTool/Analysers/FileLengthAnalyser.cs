@@ -1,0 +1,47 @@
+﻿using ApgarCodeScoringTool.Models;
+
+namespace ApgarCodeScoringTool.Analysers;
+
+public class FileLengthAnalyser : ICodeAnalyser
+{
+    private const int ExcellentThreshold = 200;
+    private const int GoodThreshold = 500;
+
+    public string AnalyserName => "FileLengthAnalyser";
+
+    public AnalysisResult Analyse(string filePath)
+    {
+        if (string.IsNullOrEmpty(filePath))
+        {
+            return new AnalysisResult
+            {
+                AnalyserName = AnalyserName,
+                Score = 0
+            };
+        }
+
+        var lineCount = CountLines(filePath);
+        var score = CalculateScore(lineCount);
+
+        return new AnalysisResult
+        {
+            AnalyserName = AnalyserName,
+            Score = score,
+        };
+    }
+
+    private static int CountLines(string filePath)
+    {
+        return File.ReadLines(filePath).Count();
+    }
+
+    private static int CalculateScore(int lineCount)
+    {
+        return lineCount switch
+        {
+            <= ExcellentThreshold => 2,
+            <= GoodThreshold => 1,
+            _ => 0
+        };
+    }
+}

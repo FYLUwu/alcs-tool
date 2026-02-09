@@ -2,5 +2,5 @@
 
 public interface IFileAnalyserService
 {
-    public string Analyse();
+    public string Analyse(string[] filePath);
 }

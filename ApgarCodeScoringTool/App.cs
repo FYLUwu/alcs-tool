@@ -10,6 +10,7 @@ public class App : IApp
     private readonly IFileAnalyserService _fileAnalyserService;
     private readonly IConsoleUi _consoleUi;
 
+    // ReSharper disable once ConvertToPrimaryConstructor
     public App(string[] args, IFileAnalyserService fileAnalyserService, IConsoleUi consoleUi)
     {
         _args = args;
@@ -19,7 +20,7 @@ public class App : IApp
 
     public void Run()
     {
-        var result = _fileAnalyserService.Analyse();
+        var result = _fileAnalyserService.Analyse(_args);
         _consoleUi.DisplayResults(result);
     }
 }
