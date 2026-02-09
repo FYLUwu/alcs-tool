@@ -1,6 +1,8 @@
-﻿namespace ApgarCodeScoringTool.Services;
+﻿using ApgarCodeScoringTool.Models;
+
+namespace ApgarCodeScoringTool.Services;
 
 public interface IFileAnalyserService
 {
-    public string Analyse(string[] filePath);
+    public AnalysisReport Analyse(string[] filePath);
 }

@@ -1,6 +1,8 @@
-﻿namespace ApgarCodeScoringTool.UI;
+﻿using ApgarCodeScoringTool.Models;
+
+namespace ApgarCodeScoringTool.UI;
 
 public interface IConsoleUi
 {
-    public void DisplayResults(string file);
+    public void DisplayResults(AnalysisReport report);
 }

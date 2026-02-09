@@ -2,6 +2,6 @@
 
 public class AnalysisResult
 {
-    public string AnalyserName { get; set; }
+    public required string AnalyserName { get; init; }
     public int Score { get; init; }
 }

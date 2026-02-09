@@ -4,8 +4,20 @@ namespace ApgarCodeScoringTool.Builders;
 
 public class AnalysisReportBuilder : IAnalysisReportBuilder
 {
-    public string Build(List<AnalysisResult> analysisResults)
+    public AnalysisReport Build(List<AnalysisResult> analysisResults, string fileName)
     {
-        return analysisResults.First().Score.ToString();
+        var analyserResults = new Dictionary<string, int>();
+        foreach (var result in analysisResults)
+        {
+            analyserResults.Add(result.AnalyserName, result.Score);
+        }
+
+        return new AnalysisReport
+        {
+            AnalysedFileName = fileName,
+            SingleResults = analyserResults,
+            TotalScore = analysisResults.Sum(r => r.Score),
+            MaxScore =  analysisResults.Count * 2
+        };
     }
 }

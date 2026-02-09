@@ -1,5 +1,4 @@
-﻿using System.Text;
-using ApgarCodeScoringTool.Analysers;
+﻿using ApgarCodeScoringTool.Analysers;
 using ApgarCodeScoringTool.Builders;
 using ApgarCodeScoringTool.Models;
 
@@ -9,15 +8,18 @@ public class FileAnalyserService : IFileAnalyserService
 {
     private readonly IEnumerable<ICodeAnalyser> _analysers;
     private readonly IAnalysisReportBuilder _analysisReportBuilder;
+    private readonly IFilePathService _filePathService;
 
     // ReSharper disable once ConvertToPrimaryConstructor
-    public FileAnalyserService(IEnumerable<ICodeAnalyser> analysers, IAnalysisReportBuilder analysisReportBuilder)
+    public FileAnalyserService(IEnumerable<ICodeAnalyser> analysers, IAnalysisReportBuilder analysisReportBuilder,
+        IFilePathService filePathService)
     {
         _analysers = analysers;
         _analysisReportBuilder = analysisReportBuilder;
+        _filePathService = filePathService;
     }
 
-    public string Analyse(string[] filePath)
+    public AnalysisReport Analyse(string[] filePath)
     {
         List<AnalysisResult> results = [];
 
@@ -27,7 +29,8 @@ public class FileAnalyserService : IFileAnalyserService
             results.Add(result);
         }
 
-        var report = _analysisReportBuilder.Build(results);
+        var fileName = _filePathService.GetFileName(filePath);
+        var report = _analysisReportBuilder.Build(results, fileName);
 
         return report;
     }

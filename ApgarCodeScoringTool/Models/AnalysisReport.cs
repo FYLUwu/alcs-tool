@@ -2,5 +2,8 @@
 
 public class AnalysisReport
 {
-    public string Report { get; set; }
+    public required string AnalysedFileName { get; init; }
+    public required Dictionary<string, int> SingleResults { get; init; }
+    public int TotalScore { get; init; }
+    public int MaxScore { get; init; }
 }
