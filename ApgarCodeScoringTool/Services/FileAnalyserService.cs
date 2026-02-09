@@ -29,7 +29,7 @@ public class FileAnalyserService : IFileAnalyserService
             results.Add(result);
         }
 
-        var fileName = _filePathService.GetFileName(filePath);
+        var fileName = _filePathService.GetFileName(filePath.First());
         var report = _analysisReportBuilder.Build(results, fileName);
 
         return report;

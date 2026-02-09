@@ -32,7 +32,7 @@ public abstract class Program
         services.AddSingleton<IAnalysisReportBuilder, AnalysisReportBuilder>();
 
         services.AddTransient<ICodeAnalyser, FileLengthAnalyser>();
-        // services.AddTransient<ICodeAnalyzer, CyclomaticComplexityAnalyzer>();
+        services.AddTransient<ICodeAnalyser, CyclomaticComplexityAnalyser>();
         // services.AddTransient<ICodeAnalyzer, NamingConventionAnalyzer>();
         // services.AddTransient<ICodeAnalyzer, MethodLengthAnalyzer>();
     }
