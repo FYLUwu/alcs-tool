@@ -21,7 +21,7 @@ public class FileAnalyserService : IFileAnalyserService
 
     public AnalysisReport Analyse(string[] filePath)
     {
-        List<AnalysisResult> results = [];
+        List<SingleAnalyserResult> results = [];
 
         foreach (var analyser in _analysers)
         {

@@ -20,13 +20,13 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
         _filePathService  = filePathService;
     }
 
-    public AnalysisResult Analyse(string filePath)
+    public SingleAnalyserResult Analyse(string filePath)
     {
         var fileContent = _filePathService.GetFileContent(filePath);
 
         if (string.IsNullOrEmpty(fileContent))
         {
-            return new AnalysisResult
+            return new SingleAnalyserResult
             {
                 AnalyserName = AnalyserName,
                 Score = 0
@@ -36,7 +36,7 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
         var complexity = CalculateCyclomaticComplexity(fileContent);
         var score = CalculateScore(complexity);
 
-        return new AnalysisResult
+        return new SingleAnalyserResult
         {
             AnalyserName = AnalyserName,
             Score = score

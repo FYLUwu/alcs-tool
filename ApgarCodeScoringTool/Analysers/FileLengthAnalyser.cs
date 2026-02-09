@@ -9,11 +9,11 @@ public class FileLengthAnalyser : ICodeAnalyser
 
     public string AnalyserName => "LoC";
 
-    public AnalysisResult Analyse(string filePath)
+    public SingleAnalyserResult Analyse(string filePath)
     {
         if (string.IsNullOrEmpty(filePath))
         {
-            return new AnalysisResult
+            return new SingleAnalyserResult
             {
                 AnalyserName = AnalyserName,
                 Score = 0
@@ -23,7 +23,7 @@ public class FileLengthAnalyser : ICodeAnalyser
         var lineCount = CountLines(filePath);
         var score = CalculateScore(lineCount);
 
-        return new AnalysisResult
+        return new SingleAnalyserResult
         {
             AnalyserName = AnalyserName,
             Score = score,

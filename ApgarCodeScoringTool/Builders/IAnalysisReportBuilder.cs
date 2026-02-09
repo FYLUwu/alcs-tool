@@ -4,5 +4,5 @@ namespace ApgarCodeScoringTool.Builders;
 
 public interface IAnalysisReportBuilder
 {
-    AnalysisReport Build(List<AnalysisResult> analysisResults, string fileName);
+    AnalysisReport Build(List<SingleAnalyserResult> analysisResults, string fileName);
 }

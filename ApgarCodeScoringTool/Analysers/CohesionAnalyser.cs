@@ -1,23 +1,21 @@
-﻿// Analyzers/CohesionAnalyzer.cs
-
-using System.Text;
+﻿using System.Text;
 using ApgarCodeScoringTool.Models;
 
 namespace ApgarCodeScoringTool.Analysers;
 
-public class CohesionAnalyser : ICodeAnalyser
+public class CohesionAnalyser : ICodeAnalyser // ToDo: funktioniert noch nicht richtig
 {
     private const double ExcellentThreshold = 0.33;
     private const double AcceptableThreshold = 0.66;
 
     public string AnalyserName => "Cohesion";
 
-    public AnalysisResult Analyse(string fileContent)
+    public SingleAnalyserResult Analyse(string fileContent)
     {
         var classData = ParseClassData(fileContent);
 
         if (classData.Methods.Count == 0 || classData.Fields.Count == 0)
-            return new AnalysisResult
+            return new SingleAnalyserResult
             {
                 AnalyserName = AnalyserName,
                 Score = 2
@@ -26,7 +24,7 @@ public class CohesionAnalyser : ICodeAnalyser
         var lcom = CalculateLcom(classData);
         var score = CalculateScore(lcom);
 
-        return new AnalysisResult
+        return new SingleAnalyserResult
         {
             AnalyserName = AnalyserName,
             Score = score

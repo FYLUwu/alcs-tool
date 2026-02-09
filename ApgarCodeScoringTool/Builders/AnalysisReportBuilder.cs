@@ -4,7 +4,7 @@ namespace ApgarCodeScoringTool.Builders;
 
 public class AnalysisReportBuilder : IAnalysisReportBuilder
 {
-    public AnalysisReport Build(List<AnalysisResult> analysisResults, string fileName)
+    public AnalysisReport Build(List<SingleAnalyserResult> analysisResults, string fileName)
     {
         var analyserResults = new Dictionary<string, int>();
         foreach (var result in analysisResults)
