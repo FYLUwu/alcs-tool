@@ -11,7 +11,7 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
     private const int ExcellentThreshold = 7;
     private const int AcceptableThreshold = 15;
 
-    public string AnalyserName => "Cyclomatic Complexity";
+    public string AnalyserName => "Complexity";
 
     private readonly IFilePathService _filePathService;
 
@@ -43,7 +43,7 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
         };
     }
 
-    private int CalculateCyclomaticComplexity(string fileContent)
+    private static int CalculateCyclomaticComplexity(string fileContent)
     {
         var complexity = 1;
 
@@ -51,29 +51,22 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
 
         complexity += CountOccurrences(cleanedContent, "if");
         complexity += CountOccurrences(cleanedContent, "else if");
-
         complexity += CountOccurrences(cleanedContent, "for");
         complexity += CountOccurrences(cleanedContent, "foreach");
         complexity += CountOccurrences(cleanedContent, "while");
         complexity += CountOccurrences(cleanedContent, "do");
-
         complexity += CountOccurrences(cleanedContent, "case");
-
         complexity += CountOccurrences(cleanedContent, "catch");
-
         complexity += CountOccurrences(cleanedContent, "&&");
         complexity += CountOccurrences(cleanedContent, "||");
-
         complexity += CountOccurrences(cleanedContent, "??");
-
         complexity += CountOccurrences(cleanedContent, "?");
-
         complexity += CountOccurrences(cleanedContent, ".Where(");
 
         return complexity;
     }
 
-    private static string RemoveStringsAndComments(string content)
+    private static string RemoveStringsAndComments(string content) //ToDo: zu gross
     {
         var result = new StringBuilder();
         var inString = false;

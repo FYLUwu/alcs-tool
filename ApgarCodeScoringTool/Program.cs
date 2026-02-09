@@ -25,15 +25,14 @@ public abstract class Program
     private static void ConfigureServices(IServiceCollection services, string[] args)
     {
         services.AddSingleton(args);
+        services.AddSingleton<IAnalysisReportBuilder, AnalysisReportBuilder>();
         services.AddSingleton<IApp, App>();
+        services.AddSingleton<IConsoleUi, ConsoleUi>();
         services.AddSingleton<IFileAnalyserService, FileAnalyserService>();
         services.AddSingleton<IFilePathService, FilePathService>();
-        services.AddSingleton<IConsoleUi, ConsoleUi>();
-        services.AddSingleton<IAnalysisReportBuilder, AnalysisReportBuilder>();
 
         services.AddTransient<ICodeAnalyser, FileLengthAnalyser>();
         services.AddTransient<ICodeAnalyser, CyclomaticComplexityAnalyser>();
-        // services.AddTransient<ICodeAnalyzer, NamingConventionAnalyzer>();
-        // services.AddTransient<ICodeAnalyzer, MethodLengthAnalyzer>();
+        services.AddTransient<ICodeAnalyser, CohesionAnalyser>();
     }
 }
