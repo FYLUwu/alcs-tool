@@ -32,7 +32,7 @@ public class FileLengthAnalyser : ICodeAnalyser
 
     private static int CountLines(string filePath)
     {
-        return File.ReadLines(filePath).Count();
+        return File.ReadLines(filePath).Count(x => !x.StartsWith("//"));
     }
 
     private static int CalculateScore(int lineCount)
