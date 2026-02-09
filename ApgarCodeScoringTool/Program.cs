@@ -1,3 +1,30 @@
-﻿// See https://aka.ms/new-console-template for more information
+﻿using ApgarCodeScoringTool.Services;
+using ApgarCodeScoringTool.UI;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
-Console.WriteLine("Hello, World!");
+namespace ApgarCodeScoringTool;
+
+public abstract class Program
+{
+    public static void Main(string[] args)
+    {
+        var host = Host.CreateDefaultBuilder(args)
+            .ConfigureServices((_, services) =>
+            {
+                ConfigureServices(services, args);
+            })
+            .Build();
+
+        var app = host.Services.GetRequiredService<IApp>();
+        app.Run();
+    }
+
+    private static void ConfigureServices(IServiceCollection services, string[] args)
+    {
+        services.AddSingleton(args);
+        services.AddSingleton<IApp, App>();
+        services.AddSingleton<IFileAnalyserService, FileAnalyserService>();
+        services.AddSingleton<IConsoleUi, ConsoleUi>();
+    }
+}
