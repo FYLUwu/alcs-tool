@@ -18,13 +18,13 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
         _filePathService  = filePathService;
     }
 
-    public SingleAnalyserResult Analyse(string filePath)
+    public AnalyserResult Analyse(string filePath)
     {
         var fileContent = _filePathService.GetFileContent(filePath);
 
         if (string.IsNullOrEmpty(fileContent))
         {
-            return new SingleAnalyserResult
+            return new AnalyserResult
             {
                 AnalyserName = AnalyserName,
                 Score = 0
@@ -34,7 +34,7 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
         var complexity = CalculateCyclomaticComplexity(fileContent);
         var score = CalculateScore(complexity);
 
-        return new SingleAnalyserResult
+        return new AnalyserResult
         {
             AnalyserName = AnalyserName,
             Score = score
@@ -64,7 +64,7 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
         return complexity;
     }
 
-    private static string RemoveStringsAndComments(string content) //ToDo: zu gross
+    private static string RemoveStringsAndComments(string content)
     {
         var result = new StringBuilder();
         var inString = false;

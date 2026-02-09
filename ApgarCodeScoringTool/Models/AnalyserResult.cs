@@ -1,6 +1,6 @@
 ﻿namespace ApgarCodeScoringTool.Models;
 
-public class SingleAnalyserResult
+public class AnalyserResult
 {
     public required string AnalyserName { get; init; }
     public int Score { get; init; }

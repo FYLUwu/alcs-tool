@@ -16,9 +16,9 @@ public class App : IApp
         _consoleUi = consoleUi;
     }
 
-    public void Run()
+    public void Run()  // todo add args[] as param
     {
-        var result = _fileAnalyserService.Analyse(_args);
+        var result = _fileAnalyserService.Analyse(_args);// todo use var filename as param in analyse
         _consoleUi.DisplayResults(result);
     }
 }

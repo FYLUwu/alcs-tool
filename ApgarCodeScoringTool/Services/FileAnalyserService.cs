@@ -20,11 +20,11 @@ public class FileAnalyserService : IFileAnalyserService
 
     public AnalysisReport Analyse(string[] filePath)
     {
-        List<SingleAnalyserResult> results = [];
-
+        List<AnalyserResult> results = [];
+        // todo get filecontent
         foreach (var analyser in _analysers)
         {
-            var result = analyser.Analyse(filePath.First());
+            var result = analyser.Analyse(filePath.First()); // todo only param filecontent
             results.Add(result);
         }
 

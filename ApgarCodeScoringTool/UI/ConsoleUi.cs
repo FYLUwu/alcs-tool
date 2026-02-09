@@ -6,7 +6,7 @@ public class ConsoleUi : IConsoleUi
 {
     public void DisplayResults(AnalysisReport report)
     {
-        Console.WriteLine($"Analysed file: {report.AnalysedFileName}\n");
+        Console.WriteLine($"Analysed file: {report.FileName}\n");
 
         foreach (var result in report.SingleResults)
         {

@@ -4,7 +4,7 @@ namespace ApgarCodeScoringTool.Builders;
 
 public class AnalysisReportBuilder : IAnalysisReportBuilder
 {
-    public AnalysisReport Build(List<SingleAnalyserResult> analysisResults, string fileName)
+    public AnalysisReport Build(List<AnalyserResult> analysisResults, string fileName)
     {
         var analyserResults = new Dictionary<string, int>();
         foreach (var result in analysisResults)
@@ -14,7 +14,7 @@ public class AnalysisReportBuilder : IAnalysisReportBuilder
 
         return new AnalysisReport
         {
-            AnalysedFileName = fileName,
+            FileName = fileName,
             SingleResults = analyserResults,
             TotalScore = analysisResults.Sum(r => r.Score),
             MaxScore =  analysisResults.Count * 2

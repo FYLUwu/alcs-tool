@@ -10,12 +10,12 @@ public class CohesionAnalyser : ICodeAnalyser // ToDo: funktioniert noch nicht r
 
     public string AnalyserName => "Cohesion";
 
-    public SingleAnalyserResult Analyse(string fileContent)
+    public AnalyserResult Analyse(string fileContent)
     {
         var classData = ParseClassData(fileContent);
 
         if (classData.Methods.Count == 0 || classData.Fields.Count == 0)
-            return new SingleAnalyserResult
+            return new AnalyserResult
             {
                 AnalyserName = AnalyserName,
                 Score = 2
@@ -24,7 +24,7 @@ public class CohesionAnalyser : ICodeAnalyser // ToDo: funktioniert noch nicht r
         var lcom = CalculateLcom(classData);
         var score = CalculateScore(lcom);
 
-        return new SingleAnalyserResult
+        return new AnalyserResult
         {
             AnalyserName = AnalyserName,
             Score = score
