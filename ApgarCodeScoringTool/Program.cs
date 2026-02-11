@@ -11,20 +11,19 @@ public abstract class Program
 {
     public static void Main(string[] args)
     {
-        var host = Host.CreateDefaultBuilder(args)
+        var host = Host.CreateDefaultBuilder()
             .ConfigureServices((_, services) =>
             {
-                ConfigureServices(services, args);
+                ConfigureServices(services);
             })
             .Build();
 
         var app = host.Services.GetRequiredService<IApp>();
-        app.Run();
+        app.Run(args);
     }
 
-    private static void ConfigureServices(IServiceCollection services, string[] args)
+    private static void ConfigureServices(IServiceCollection services)
     {
-        services.AddSingleton(args);
         services.AddSingleton<IAnalysisReportBuilder, AnalysisReportBuilder>();
         services.AddSingleton<IApp, App>();
         services.AddSingleton<IConsoleUi, ConsoleUi>();

@@ -5,20 +5,21 @@ namespace ApgarCodeScoringTool;
 
 public class App : IApp
 {
-    private readonly string[] _args;
     private readonly IFileAnalyserService _fileAnalyserService;
     private readonly IConsoleUi _consoleUi;
+    private readonly IFilePathService _filePathService;
 
-    public App(string[] args, IFileAnalyserService fileAnalyserService, IConsoleUi consoleUi)
+    public App(IFileAnalyserService fileAnalyserService, IConsoleUi consoleUi, IFilePathService filePathService)
     {
-        _args = args;
         _fileAnalyserService = fileAnalyserService;
         _consoleUi = consoleUi;
+        _filePathService = filePathService;
     }
 
-    public void Run()  // todo add args[] as param
+    public void Run(string[] args)
     {
-        var result = _fileAnalyserService.Analyse(_args);// todo use var filename as param in analyse
+        var fileName = _filePathService.GetFileName(args[0]);
+        var result = _fileAnalyserService.Analyse(fileName);
         _consoleUi.DisplayResults(result);
     }
 }

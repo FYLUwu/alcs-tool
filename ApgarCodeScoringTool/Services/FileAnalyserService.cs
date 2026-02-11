@@ -18,17 +18,17 @@ public class FileAnalyserService : IFileAnalyserService
         _filePathService = filePathService;
     }
 
-    public AnalysisReport Analyse(string[] filePath)
+    public AnalysisReport Analyse(string fileName)
     {
         List<AnalyserResult> results = [];
-        // todo get filecontent
+
+        var fileContent = _filePathService.GetFileContent(fileName);
         foreach (var analyser in _analysers)
         {
-            var result = analyser.Analyse(filePath.First()); // todo only param filecontent
+            var result = analyser.Analyse(fileContent);
             results.Add(result);
         }
 
-        var fileName = _filePathService.GetFileName(filePath.First());
         var report = _analysisReportBuilder.Build(results, fileName);
 
         return report;

@@ -2,5 +2,5 @@
 
 public interface IApp
 {
-    public void Run();
+    public void Run(string[] args);
 }
