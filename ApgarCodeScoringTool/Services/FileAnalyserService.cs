@@ -18,11 +18,10 @@ public class FileAnalyserService : IFileAnalyserService
         _filePathService = filePathService;
     }
 
-    public AnalysisReport Analyse(string fileName)
+    public AnalysisReport Analyse(string fileName, string fileContent)
     {
         List<AnalyserResult> results = [];
 
-        var fileContent = _filePathService.GetFileContent(fileName);
         foreach (var analyser in _analysers)
         {
             var result = analyser.Analyse(fileContent);

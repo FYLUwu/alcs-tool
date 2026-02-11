@@ -4,5 +4,5 @@ namespace ApgarCodeScoringTool.Services;
 
 public interface IFileAnalyserService
 {
-    public AnalysisReport Analyse(string fileName);
+    public AnalysisReport Analyse(string fileName, string fileContent);
 }

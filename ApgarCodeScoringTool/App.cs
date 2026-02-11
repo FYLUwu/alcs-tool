@@ -19,7 +19,10 @@ public class App : IApp
     public void Run(string[] args)
     {
         var fileName = _filePathService.GetFileName(args[0]);
-        var result = _fileAnalyserService.Analyse(fileName);
+        var fileContent = _filePathService.GetFileContent(args[0]);
+
+        var result = _fileAnalyserService.Analyse(fileName, fileContent);
+
         _consoleUi.DisplayResults(result);
     }
 }
