@@ -19,11 +19,7 @@ public class FileAnalyserService : IFileAnalyserService
     {
         List<AnalyserResult> results = [];
 
-        foreach (var analyser in _analysers)
-        {
-            var result = analyser.Analyse(fileContent);
-            results.Add(result);
-        }
+        results.AddRange(_analysers.Select(analyser => analyser.Analyse(fileContent)));
 
         var report = _analysisReportBuilder.Build(results, fileName);
 
