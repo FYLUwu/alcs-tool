@@ -8,14 +8,11 @@ public class FileAnalyserService : IFileAnalyserService
 {
     private readonly IEnumerable<ICodeAnalyser> _analysers;
     private readonly IAnalysisReportBuilder _analysisReportBuilder;
-    private readonly IFilePathService _filePathService;
 
-    public FileAnalyserService(IEnumerable<ICodeAnalyser> analysers, IAnalysisReportBuilder analysisReportBuilder,
-        IFilePathService filePathService)
+    public FileAnalyserService(IEnumerable<ICodeAnalyser> analysers, IAnalysisReportBuilder analysisReportBuilder)
     {
         _analysers = analysers;
         _analysisReportBuilder = analysisReportBuilder;
-        _filePathService = filePathService;
     }
 
     public AnalysisReport Analyse(string fileName, string fileContent)
