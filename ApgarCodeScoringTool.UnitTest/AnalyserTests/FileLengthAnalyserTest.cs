@@ -12,8 +12,7 @@ public class FileLengthAnalyserTest
 
     private readonly string _mediumTestCode = TestCodeProvider.AcceptableFile;
     private readonly string _longTestCode = TestCodeProvider.PoorFile;
-    private static string _shortTestCode = TestCodeProvider.PoorFile;
-
+    private readonly string _shortTestCode = TestCodeProvider.IdealFile;
 
     private static readonly AnalyserResult IdealResult = new()
     {
@@ -71,10 +70,10 @@ public class FileLengthAnalyserTest
     [TestCase("    ")]
     public void FileLengthAnalyser_FileContentIsNullOrWhitespace_ReturnsExpectedResult(string? fileContent)
     {
-        _shortTestCode = fileContent!;
         var expected = IdealResult;
 
-        var actual = _sut.Analyse(_shortTestCode);
+        // supposed to be null
+        var actual = _sut.Analyse(fileContent!);
 
         actual.Should().BeEquivalentTo(expected);
     }

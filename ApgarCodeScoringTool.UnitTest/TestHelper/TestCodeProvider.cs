@@ -4,7 +4,7 @@ namespace ApgarCodeScoringTool.UnitTest.TestHelper;
 
 public static class TestCodeProvider
 {
-    public static string ShortFile => LoadTestFile("ShortFile.cs");
+    public static string IdealFile => LoadTestFile("IdealFile.cs");
     public static string AcceptableFile => LoadTestFile("AcceptableFile.cs");
     public static string PoorFile => LoadTestFile("PoorFile.cs");
 
