@@ -1,6 +1,6 @@
 ﻿using ApgarCodeScoringTool.Analysers;
 using ApgarCodeScoringTool.Models;
-using ApgarCodeScoringTool.UnitTest.TestData;
+using ApgarCodeScoringTool.UnitTest.TestHelper;
 using AwesomeAssertions;
 
 namespace ApgarCodeScoringTool.UnitTest.AnalyserTests;
@@ -8,11 +8,12 @@ namespace ApgarCodeScoringTool.UnitTest.AnalyserTests;
 [TestFixture]
 public class FileLengthAnalyserTest
 {
-    private const string MediumTestCode = CodeSamples.MediumSizedCode;
-    private const string LongTestCode = CodeSamples.LongSizedCode;
     private const string AnalyserName = "LoC";
 
-    private static string _shortTestCode = CodeSamples.ShortSizedCode;
+    private readonly string _mediumTestCode = TestCodeProvider.AcceptableFile;
+    private readonly string _longTestCode = TestCodeProvider.PoorFile;
+    private static string _shortTestCode = TestCodeProvider.PoorFile;
+
 
     private static readonly AnalyserResult IdealResult = new()
     {
@@ -47,7 +48,7 @@ public class FileLengthAnalyserTest
             Score = 1
         };
 
-        var actual = _sut.Analyse(MediumTestCode);
+        var actual = _sut.Analyse(_mediumTestCode);
 
         actual.Should().BeEquivalentTo(expected);
     }
@@ -61,7 +62,7 @@ public class FileLengthAnalyserTest
             Score = 0
         };
 
-        var actual = _sut.Analyse(LongTestCode);
+        var actual = _sut.Analyse(_longTestCode);
 
         actual.Should().BeEquivalentTo(expected);
     }
