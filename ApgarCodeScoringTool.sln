@@ -2,7 +2,7 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApgarCodeScoringTool", "ApgarCodeScoringTool\ApgarCodeScoringTool.csproj", "{D2FAA3FE-5319-47B3-9E4A-B4F0CF8B4836}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApgarCodeScoringTool.Test", "ApgarCodeScoringTool.Test\ApgarCodeScoringTool.Test.csproj", "{B90C1324-E956-4202-B281-FB433ABC98F2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApgarCodeScoringTool.UnitTest", "ApgarCodeScoringTool.UnitTest\ApgarCodeScoringTool.UnitTest.csproj", "{B90C1324-E956-4202-B281-FB433ABC98F2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
