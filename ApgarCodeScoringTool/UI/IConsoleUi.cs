@@ -4,5 +4,6 @@ namespace ApgarCodeScoringTool.UI;
 
 public interface IConsoleUi
 {
-    public void DisplayResults(AnalysisReport report);
+    void DisplayResults(AnalysisReport report);
+    void DisplayError(Exception exception);
 }

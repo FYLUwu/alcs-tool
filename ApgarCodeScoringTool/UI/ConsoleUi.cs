@@ -15,4 +15,9 @@ public class ConsoleUi : IConsoleUi
 
         Console.WriteLine($"\nTotal score: {report.TotalScore}/{report.MaxScore}");
     }
+
+    public void DisplayError(Exception exception)
+    {
+        Console.WriteLine(exception.Message);
+    }
 }

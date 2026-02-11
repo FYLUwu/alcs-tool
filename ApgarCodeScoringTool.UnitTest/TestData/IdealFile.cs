@@ -9,14 +9,14 @@
 ///     XML Documentation comment
 ///     Also should be ignored
 /// </summary>
-public class ShortFile
+public class IdealFile
 {
     private int _counter;
     private readonly List<string> _items;
     private string _name;
 
     // Constructor comment
-    public ShortFile(string name)
+    public IdealFile(string name)
     {
         _name = name;
         _items = new List<string>();
@@ -37,6 +37,11 @@ public class ShortFile
     /* Another multi-line comment
        explaining the next method */
     public int GetCount()
+    {
+        return _counter;
+    }
+
+    public int Foo()
     {
         return _counter;
     }

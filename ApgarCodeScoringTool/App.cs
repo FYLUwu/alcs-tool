@@ -1,4 +1,5 @@
-﻿using ApgarCodeScoringTool.Services;
+﻿using ApgarCodeScoringTool.Models;
+using ApgarCodeScoringTool.Services;
 using ApgarCodeScoringTool.UI;
 
 namespace ApgarCodeScoringTool;
@@ -18,11 +19,18 @@ public class App : IApp
 
     public void Run(string[] args)
     {
-        var fileName = _filePathService.GetFileName(args[0]);
-        var fileContent = _filePathService.GetFileContent(args[0]);
+        try
+        {
+            var file = args[0];
+            var fileName = _filePathService.GetFileName(file);
+            var fileContent = _filePathService.GetFileContent(file);
 
-        var result = _fileAnalyserService.Analyse(fileName, fileContent);
-
-        _consoleUi.DisplayResults(result);
+            var report = _fileAnalyserService.Analyse(fileName, fileContent);
+            _consoleUi.DisplayResults(report);
+        }
+        catch (Exception exception)
+        {
+            _consoleUi.DisplayError(exception);
+        }
     }
 }

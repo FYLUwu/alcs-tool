@@ -1,6 +1,4 @@
-﻿using System.Reflection;
-
-namespace ApgarCodeScoringTool.UnitTest.TestHelper;
+﻿namespace ApgarCodeScoringTool.UnitTest.TestHelper;
 
 public static class TestCodeProvider
 {

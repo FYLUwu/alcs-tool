@@ -17,12 +17,9 @@ public class FileAnalyserService : IFileAnalyserService
 
     public AnalysisReport Analyse(string fileName, string fileContent)
     {
-        List<AnalyserResult> results = [];
+        var analyserResults = _analysers.Select(analyser => analyser.Analyse(fileContent));
 
-        results.AddRange(_analysers.Select(analyser => analyser.Analyse(fileContent)));
-
-        var report = _analysisReportBuilder.Build(results, fileName);
-
+        var report = _analysisReportBuilder.Build(analyserResults, fileName);
         return report;
     }
 }

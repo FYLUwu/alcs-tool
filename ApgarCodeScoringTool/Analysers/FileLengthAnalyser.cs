@@ -12,11 +12,16 @@ public class FileLengthAnalyser : ICodeAnalyser
 
     public AnalyserResult Analyse(string fileContent)
     {
-        if (string.IsNullOrWhiteSpace(fileContent))
-        {
-            return CreateResult(2);
-        }
+        if (string.IsNullOrWhiteSpace(fileContent)) throw new ArgumentNullException(nameof(fileContent));
 
+        var codeLines = GetCodeLineCount(fileContent);
+
+        var score = CalculateScore(codeLines);
+        return CreateResult(score);
+    }
+
+    private static int GetCodeLineCount(string fileContent)
+    {
         var tree = CSharpSyntaxTree.ParseText(fileContent);
         var root = tree.GetCompilationUnitRoot();
 
@@ -24,21 +29,22 @@ public class FileLengthAnalyser : ICodeAnalyser
             .Select(node => tree.GetLineSpan(node.Span).StartLinePosition.Line)
             .Distinct()
             .Count();
-
-        var score = CalculateScore(codeLines);
-        return CreateResult(score);
+        return codeLines;
     }
 
-    private static int CalculateScore(int loc) => loc switch
+    private static int CalculateScore(int loc)
     {
-        <= ExcellentThreshold => 2,
-        <= AcceptableThreshold => 1,
-        _ => 0
-    };
+        return loc switch
+        {
+            <= ExcellentThreshold => 2,
+            <= AcceptableThreshold => 1,
+            _ => 0
+        };
+    }
 
     private AnalyserResult CreateResult(int score)
     {
-        return new AnalyserResult()
+        return new AnalyserResult
         {
             AnalyserName = AnalyserName,
             Score = score
