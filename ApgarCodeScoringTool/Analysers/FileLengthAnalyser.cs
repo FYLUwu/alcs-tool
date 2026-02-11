@@ -1,53 +1,47 @@
 ﻿using ApgarCodeScoringTool.Models;
+using Microsoft.CodeAnalysis.CSharp;
 
 namespace ApgarCodeScoringTool.Analysers;
 
 public class FileLengthAnalyser : ICodeAnalyser
 {
     private const int ExcellentThreshold = 200;
-    private const int GoodThreshold = 500;
+    private const int AcceptableThreshold = 500;
 
     public string AnalyserName => "LoC";
 
     public AnalyserResult Analyse(string fileContent)
     {
-        return new AnalyserResult
+        if (string.IsNullOrWhiteSpace(fileContent))
+        {
+            return CreateResult(2);
+        }
+
+        var tree = CSharpSyntaxTree.ParseText(fileContent);
+        var root = tree.GetCompilationUnitRoot();
+
+        var codeLines = root.DescendantNodes()
+            .Select(node => tree.GetLineSpan(node.Span).StartLinePosition.Line)
+            .Distinct()
+            .Count();
+
+        var score = CalculateScore(codeLines);
+        return CreateResult(score);
+    }
+
+    private static int CalculateScore(int loc) => loc switch
+    {
+        <= ExcellentThreshold => 2,
+        <= AcceptableThreshold => 1,
+        _ => 0
+    };
+
+    private AnalyserResult CreateResult(int score)
+    {
+        return new AnalyserResult()
         {
             AnalyserName = AnalyserName,
-            Score = 2
-        };
-
-        // if (string.IsNullOrEmpty(fileContent))
-        // {
-        //     return new AnalyserResult
-        //     {
-        //         AnalyserName = AnalyserName,
-        //         Score = 0
-        //     };
-        // }
-        //
-        // var lineCount = CountLines(fileContent);
-        // var score = CalculateScore(lineCount);
-        //
-        // return new AnalyserResult
-        // {
-        //     AnalyserName = AnalyserName,
-        //     Score = score,
-        // };
-    }
-
-    private static int CountLines(string filePath)
-    {
-        return File.ReadLines(filePath).Count(x => !x.StartsWith("//"));
-    }
-
-    private static int CalculateScore(int lineCount)
-    {
-        return lineCount switch
-        {
-            <= ExcellentThreshold => 2,
-            <= GoodThreshold => 1,
-            _ => 0
+            Score = score
         };
     }
 }
