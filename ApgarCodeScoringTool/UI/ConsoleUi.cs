@@ -10,7 +10,7 @@ public class ConsoleUi : IConsoleUi
 
         foreach (var result in report.SingleResults)
         {
-            Console.WriteLine($"{result.Key}: {result.Value}");
+            Console.WriteLine($"{result.AnalyserName}: {result.Score}");
         }
 
         Console.WriteLine($"\nTotal score: {report.TotalScore}/{report.MaxScore}");

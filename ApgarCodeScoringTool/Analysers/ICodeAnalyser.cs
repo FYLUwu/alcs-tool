@@ -5,5 +5,5 @@ namespace ApgarCodeScoringTool.Analysers;
 public interface ICodeAnalyser
 {
     string AnalyserName { get; }
-    AnalyserResult Analyse(string filePath);
+    AnalyserResult Analyse(string fileContent);
 }

@@ -9,12 +9,12 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
 
     public string AnalyserName => "Complexity";
 
-    public AnalyserResult Analyse(string filePath)
+    public AnalyserResult Analyse(string fileContent)
     {
         return new AnalyserResult
         {
             AnalyserName = AnalyserName,
-            Score = 0
+            Score = 1
         };
     }
 }

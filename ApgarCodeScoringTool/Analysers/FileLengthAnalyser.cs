@@ -9,25 +9,31 @@ public class FileLengthAnalyser : ICodeAnalyser
 
     public string AnalyserName => "LoC";
 
-    public AnalyserResult Analyse(string filePath)
+    public AnalyserResult Analyse(string fileContent)
     {
-        if (string.IsNullOrEmpty(filePath))
-        {
-            return new AnalyserResult
-            {
-                AnalyserName = AnalyserName,
-                Score = 0
-            };
-        }
-
-        var lineCount = CountLines(filePath);
-        var score = CalculateScore(lineCount);
-
         return new AnalyserResult
         {
             AnalyserName = AnalyserName,
-            Score = score,
+            Score = 2
         };
+
+        // if (string.IsNullOrEmpty(fileContent))
+        // {
+        //     return new AnalyserResult
+        //     {
+        //         AnalyserName = AnalyserName,
+        //         Score = 0
+        //     };
+        // }
+        //
+        // var lineCount = CountLines(fileContent);
+        // var score = CalculateScore(lineCount);
+        //
+        // return new AnalyserResult
+        // {
+        //     AnalyserName = AnalyserName,
+        //     Score = score,
+        // };
     }
 
     private static int CountLines(string filePath)
