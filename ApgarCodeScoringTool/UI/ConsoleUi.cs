@@ -12,8 +12,9 @@ public class ConsoleUi : IConsoleUi
         var totalScore = 0;
         foreach (var result in report.SingleResults)
         {
-            Console.WriteLine($"{result.AnalyserName}: {(int)result.Score}");
-            totalScore += (int)result.Score;
+            var score = (int)result.Score;
+            Console.WriteLine($"{result.AnalyserName}: {score}");
+            totalScore += score;
             maxScore += 2;
         }
 

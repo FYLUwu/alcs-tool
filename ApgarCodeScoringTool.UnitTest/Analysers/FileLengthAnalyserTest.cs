@@ -21,7 +21,7 @@ public class FileLengthAnalyserTest
     {
         var actual = _sut.Analyse(TestCodeProvider.IdealFile);
 
-        actual.Score.Should().Be(ApgarScore.Ideal); // ToDO: maybe implement enum for apgar score
+        actual.Score.Should().Be(ApgarScore.Ideal);
     }
 
     [Test]
