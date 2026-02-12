@@ -1,4 +1,5 @@
-﻿using ApgarCodeScoringTool.Models;
+﻿using ApgarCodeScoringTool.Enums;
+using ApgarCodeScoringTool.Models;
 using Microsoft.CodeAnalysis.CSharp;
 
 namespace ApgarCodeScoringTool.Analysers;
@@ -43,17 +44,17 @@ public class FileLengthAnalyser : ICodeAnalyser
         return codeLines;
     }
 
-    private static int CalculateScore(int loc)
+    private static ApgarScore CalculateScore(int loc)
     {
         return loc switch
         {
-            <= ExcellentThreshold => 2,
-            <= AcceptableThreshold => 1,
-            _ => 0
+            <= ExcellentThreshold => ApgarScore.Ideal,
+            <= AcceptableThreshold => ApgarScore.Acceptable,
+            _ => ApgarScore.Poor
         };
     }
 
-    private AnalyserResult CreateResult(int score)
+    private AnalyserResult CreateResult(ApgarScore score)
     {
         return new AnalyserResult
         {

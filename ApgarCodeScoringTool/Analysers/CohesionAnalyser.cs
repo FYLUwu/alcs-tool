@@ -1,4 +1,5 @@
-﻿using ApgarCodeScoringTool.Models;
+﻿using ApgarCodeScoringTool.Enums;
+using ApgarCodeScoringTool.Models;
 
 namespace ApgarCodeScoringTool.Analysers;
 
@@ -11,7 +12,7 @@ public class CohesionAnalyser : ICodeAnalyser
         return new AnalyserResult
         {
             AnalyserName = AnalyserName,
-            Score = 0
+            Score = ApgarScore.Poor
         };
     }
 }

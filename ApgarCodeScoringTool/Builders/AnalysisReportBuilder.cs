@@ -11,9 +11,7 @@ public class AnalysisReportBuilder : IAnalysisReportBuilder
         return new AnalysisReport
         {
             FileName = fileName,
-            SingleResults = results,
-            TotalScore = results.Sum(r => r.Score),
-            MaxScore =  results.Count * 2
+            SingleResults = results
         };
     }
 }

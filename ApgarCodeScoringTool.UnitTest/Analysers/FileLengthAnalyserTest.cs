@@ -1,4 +1,5 @@
 ﻿using ApgarCodeScoringTool.Analysers;
+using ApgarCodeScoringTool.Enums;
 using ApgarCodeScoringTool.UnitTest.TestHelper;
 using AwesomeAssertions;
 
@@ -20,7 +21,7 @@ public class FileLengthAnalyserTest
     {
         var actual = _sut.Analyse(TestCodeProvider.IdealFile);
 
-        actual.Score.Should().Be(2); // ToDO: maybe implement enum for apgar score
+        actual.Score.Should().Be(ApgarScore.Ideal); // ToDO: maybe implement enum for apgar score
     }
 
     [Test]
@@ -28,7 +29,7 @@ public class FileLengthAnalyserTest
     {
         var actual = _sut.Analyse(TestCodeProvider.AcceptableFile);
 
-        actual.Score.Should().Be(1);
+        actual.Score.Should().Be(ApgarScore.Acceptable);
     }
 
     [Test]
@@ -36,7 +37,7 @@ public class FileLengthAnalyserTest
     {
         var actual = _sut.Analyse(TestCodeProvider.PoorFile);
 
-        actual.Score.Should().Be(0);
+        actual.Score.Should().Be(ApgarScore.Poor);
     }
 
     [TestCase(null)]
@@ -48,7 +49,6 @@ public class FileLengthAnalyserTest
         action.Should().Throw<ArgumentNullException>();
     }
 
-    // ToDo: File only contains comments
     [Test]
     public void FileLengthAnalyser_FileContentOnlyContainsComments_ReturnsExpectedResult()
     {
@@ -64,10 +64,9 @@ public class FileLengthAnalyserTest
 
         var actual = _sut.Analyse(onlyCommentsContent);
 
-        actual.Score.Should().Be(2);
+        actual.Score.Should().Be(ApgarScore.Ideal);
     }
 
-    // ToDO: different language e.g. python
     [Test]
     public void FileLengthAnalyser_FileContentIsDifferentLanguage_Throws()
     {
