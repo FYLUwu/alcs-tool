@@ -12,7 +12,10 @@ public class FileLengthAnalyser : ICodeAnalyser
 
     public AnalyserResult Analyse(string fileContent)
     {
-        if (string.IsNullOrWhiteSpace(fileContent)) throw new ArgumentNullException(nameof(fileContent));
+        if (string.IsNullOrWhiteSpace(fileContent))
+        {
+            throw new ArgumentNullException(nameof(fileContent));
+        }
 
         var codeLines = GetCodeLineCount(fileContent);
 
@@ -24,6 +27,14 @@ public class FileLengthAnalyser : ICodeAnalyser
     {
         var tree = CSharpSyntaxTree.ParseText(fileContent);
         var root = tree.GetCompilationUnitRoot();
+
+        var diagnostics = tree.GetDiagnostics();
+
+        var contentIsInvalid = diagnostics.Any(x => x.WarningLevel == 0);
+        if (contentIsInvalid)
+        {
+            throw new InvalidOperationException();
+        }
 
         var codeLines = root.DescendantNodes()
             .Select(node => tree.GetLineSpan(node.Span).StartLinePosition.Line)
