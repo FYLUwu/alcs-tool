@@ -17,7 +17,7 @@ public class FileLengthAnalyser : ICodeAnalyser
             throw new ArgumentNullException(nameof(fileContent));
         }
 
-        var codeLines = GetCodeLineCount(fileContent);
+        var codeLines = GetCodeLineCount(fileContent);  // ToDo: can throw
 
         var score = CalculateScore(codeLines);
         return CreateResult(score);
