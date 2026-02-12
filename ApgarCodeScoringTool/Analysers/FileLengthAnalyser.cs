@@ -23,7 +23,7 @@ public class FileLengthAnalyser : ICodeAnalyser
 
         if (HasErrors(tree))
         {
-            throw new InvalidDataException(nameof(fileContent));
+            throw new InvalidDataException(nameof(tree));
         }
 
         var codeLines = GetCodeLineCount(tree);

@@ -2,7 +2,7 @@
 
 public enum ApgarScore
 {
-    Ideal,
+    Poor,
     Acceptable,
-    Poor
+    Ideal
 }
