@@ -1,5 +1,6 @@
 ﻿using ApgarCodeScoringTool.Enums;
 using ApgarCodeScoringTool.Models;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
 namespace ApgarCodeScoringTool.Analysers;
@@ -18,24 +19,29 @@ public class FileLengthAnalyser : ICodeAnalyser
             throw new ArgumentNullException(nameof(fileContent));
         }
 
-        var codeLines = GetCodeLineCount(fileContent);  // ToDo: can throw
+        var tree = CSharpSyntaxTree.ParseText(fileContent);
+
+        if (HasErrors(tree))
+        {
+            throw new InvalidDataException(nameof(fileContent));
+        }
+
+        var codeLines = GetCodeLineCount(tree);
 
         var score = CalculateScore(codeLines);
         return CreateResult(score);
     }
 
-    private static int GetCodeLineCount(string fileContent)
+    private static bool HasErrors(SyntaxTree tree)
     {
-        var tree = CSharpSyntaxTree.ParseText(fileContent);
-        var root = tree.GetCompilationUnitRoot();
-
         var diagnostics = tree.GetDiagnostics();
+        var isContentInvalid = diagnostics.Any(d => d.Severity == DiagnosticSeverity.Error);
+        return isContentInvalid;
+    }
 
-        var contentIsInvalid = diagnostics.Any(x => x.WarningLevel == 0);
-        if (contentIsInvalid)
-        {
-            throw new InvalidOperationException();
-        }
+    private static int GetCodeLineCount(SyntaxTree tree)
+    {
+        var root = tree.GetCompilationUnitRoot();
 
         var codeLines = root.DescendantNodes()
             .Select(node => tree.GetLineSpan(node.Span).StartLinePosition.Line)

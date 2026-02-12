@@ -84,7 +84,7 @@ public class FileLengthAnalyserTest
 
         var act = () => _sut.Analyse(pythonCode);
 
-        act.Should().Throw<InvalidOperationException>();
+        act.Should().Throw<InvalidDataException>();
     }
 
     [Test]
@@ -102,6 +102,6 @@ public class FileLengthAnalyserTest
 
         var act = () => _sut.Analyse(syntaxErrorCode);
 
-        act.Should().Throw<InvalidOperationException>();
+        act.Should().Throw<InvalidDataException>();
     }
 }
