@@ -1,5 +1,6 @@
 ﻿using ApgarCodeScoringTool.Enums;
 using ApgarCodeScoringTool.Models;
+using ApgarCodeScoringTool.Services;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
@@ -12,31 +13,14 @@ public class FileLengthAnalyser : ICodeAnalyser
 
     public string AnalyserName => "LoC";
 
-    public AnalyserResult Analyse(string fileContent)  // ToDO: macht zu viel, parsing, error handling etc. vllt in service??
+    public AnalyserResult Analyse(string fileContent)
     {
-        if (string.IsNullOrWhiteSpace(fileContent))
-        {
-            throw new ArgumentNullException(nameof(fileContent));
-        }
-
-        var tree = CSharpSyntaxTree.ParseText(fileContent);
-
-        if (HasErrors(tree))
-        {
-            throw new InvalidDataException(nameof(tree));
-        }
+        var tree = SyntaxTreeService.GetSyntaxTree(fileContent);
 
         var codeLines = GetCodeLineCount(tree);
 
         var score = CalculateScore(codeLines);
         return CreateResult(score);
-    }
-
-    private static bool HasErrors(SyntaxTree tree)
-    {
-        var diagnostics = tree.GetDiagnostics();
-        var isContentInvalid = diagnostics.Any(d => d.Severity == DiagnosticSeverity.Error);
-        return isContentInvalid;
     }
 
     private static int GetCodeLineCount(SyntaxTree tree)

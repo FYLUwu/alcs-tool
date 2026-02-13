@@ -22,6 +22,7 @@ public class App : IApp
         try
         {
             var file = args[0];
+
             var fileName = _filePathService.GetFileName(file);
             var fileContent = _filePathService.GetFileContent(file);
 

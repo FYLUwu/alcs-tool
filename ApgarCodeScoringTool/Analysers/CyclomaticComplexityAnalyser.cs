@@ -1,5 +1,6 @@
 ﻿using ApgarCodeScoringTool.Enums;
 using ApgarCodeScoringTool.Models;
+using ApgarCodeScoringTool.Services;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -16,29 +17,12 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
 
     public AnalyserResult Analyse(string fileContent)
     {
-        if (string.IsNullOrWhiteSpace(fileContent))
-        {
-            throw new ArgumentNullException(nameof(fileContent));
-        }
-
-        var tree = CSharpSyntaxTree.ParseText(fileContent);
-
-        if (HasErrors(tree))
-        {
-            throw new InvalidDataException(nameof(tree));
-        }
+        var tree = SyntaxTreeService.GetSyntaxTree(fileContent);
 
         var complexity = CalculateComplexity(tree);
         var score = CalculateScore(complexity);
 
         return CreateResult(score);
-    }
-
-    private static bool HasErrors(SyntaxTree tree)
-    {
-        var diagnostics = tree.GetDiagnostics();
-        var isContentInvalid = diagnostics.Any(d => d.Severity == DiagnosticSeverity.Error);
-        return isContentInvalid;
     }
 
     private static int CalculateComplexity(SyntaxTree tree)
