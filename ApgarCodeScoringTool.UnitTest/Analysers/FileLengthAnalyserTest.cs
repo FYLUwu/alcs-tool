@@ -19,7 +19,7 @@ public class FileLengthAnalyserTest
     [Test]
     public void FileLengthAnalyser_OnFileUnderTwoHundredLines_ReturnsIdealResult()
     {
-        var actual = _sut.Analyse(TestCodeProvider.IdealFile);
+        var actual = _sut.Analyse(TestCodeProvider.IdealLengthFile);
 
         actual.Score.Should().Be(ApgarScore.Ideal);
     }
@@ -27,7 +27,7 @@ public class FileLengthAnalyserTest
     [Test]
     public void FileLengthAnalyser_OnFileOverTwoHundredAndUnderFiveHundredLines_ReturnsExpected()
     {
-        var actual = _sut.Analyse(TestCodeProvider.AcceptableFile);
+        var actual = _sut.Analyse(TestCodeProvider.AcceptableLengthFile);
 
         actual.Score.Should().Be(ApgarScore.Acceptable);
     }
@@ -35,7 +35,7 @@ public class FileLengthAnalyserTest
     [Test]
     public void FileLengthAnalyser_OnFileOverFiveHundredLines_ReturnsExpected()
     {
-        var actual = _sut.Analyse(TestCodeProvider.PoorFile);
+        var actual = _sut.Analyse(TestCodeProvider.PoorLengthFile);
 
         actual.Score.Should().Be(ApgarScore.Poor);
     }

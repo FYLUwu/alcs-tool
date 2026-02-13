@@ -12,7 +12,7 @@ public class FileLengthAnalyser : ICodeAnalyser
 
     public string AnalyserName => "LoC";
 
-    public AnalyserResult Analyse(string fileContent)
+    public AnalyserResult Analyse(string fileContent)  // ToDO: macht zu viel, parsing, error handling etc. vllt in service??
     {
         if (string.IsNullOrWhiteSpace(fileContent))
         {
