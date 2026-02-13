@@ -5,7 +5,7 @@ using AwesomeAssertions;
 namespace ApgarCodeScoringTool.UnitTest.Analysers;
 
 [TestFixture]
-public class CyclomaticComplexityAnalyserTest
+public class CyclomaticComplexityAnalyserTest  // ToDo: Extract testCode into */TestData/
 {
     [SetUp]
     public void SetUp()
@@ -79,8 +79,6 @@ public class CyclomaticComplexityAnalyserTest
 
         act.Should().Throw<InvalidDataException>();
     }
-
-
 
     [Test]
     public void CyclomaticComplexityAnalyser_fileContentHasLowComplexity_ReturnsExpected()

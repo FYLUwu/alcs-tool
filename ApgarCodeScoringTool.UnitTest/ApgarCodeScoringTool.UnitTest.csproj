@@ -26,13 +26,13 @@
     </ItemGroup>
 
     <ItemGroup>
-        <None Include="TestData\*.cs">
+        <None Include="TestData\**\*.cs">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
     </ItemGroup>
 
     <ItemGroup>
-        <Compile Remove="TestData/*.cs" /> <!-- All .cs files in a directory subtree -->
+        <Compile Remove="TestData\**\*.cs" />
     </ItemGroup>
 
 </Project>

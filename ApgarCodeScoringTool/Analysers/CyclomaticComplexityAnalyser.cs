@@ -64,7 +64,8 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
     private static int CalculateMethodComplexity(MethodDeclarationSyntax method)
     {
         var complexity = 1;
-        complexity += method.DescendantNodes().Count(IsDecisionPoint);
+        complexity += method.DescendantNodes()
+            .Count(IsDecisionPoint);
         return complexity;
     }
 
