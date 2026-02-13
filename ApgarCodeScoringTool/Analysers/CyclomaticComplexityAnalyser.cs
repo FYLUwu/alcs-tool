@@ -10,6 +10,7 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
 {
     private const int ExcellentThreshold = 5;
     private const int AcceptableThreshold = 10;
+    private const int BaseComplexity = 1;
 
     public string AnalyserName => "Cyclomatic Complexity";
 
@@ -43,30 +44,30 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
     private static int CalculateComplexity(SyntaxTree tree)
     {
         var root = tree.GetCompilationUnitRoot();
-
         var methods = root.DescendantNodes()
             .OfType<MethodDeclarationSyntax>()
             .ToList();
 
         if (methods.Count == 0)
         {
-            return 1 + root.DescendantNodes().Count(IsDecisionPoint);
+            var allDecisionPointsCount = root.DescendantNodes().Count(IsDecisionPoint);
+            return BaseComplexity + allDecisionPointsCount;
         }
 
-        var complexities = methods
+        var methodComplexities = methods
             .Select(CalculateMethodComplexity)
             .ToList();
 
-        var maxValue = complexities.Max();
-        return maxValue;
+        var highestMethodComplexity = methodComplexities.Max();
+        return highestMethodComplexity;
     }
 
     private static int CalculateMethodComplexity(MethodDeclarationSyntax method)
     {
-        var complexity = 1;
-        complexity += method.DescendantNodes()
+        var amountOfDecisionPoints = method.DescendantNodes()
             .Count(IsDecisionPoint);
-        return complexity;
+
+        return BaseComplexity + amountOfDecisionPoints;
     }
 
 
