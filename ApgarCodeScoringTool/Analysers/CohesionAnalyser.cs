@@ -36,7 +36,8 @@ public class CohesionAnalyser : ICodeAnalyser
     private static bool HasErrors(SyntaxTree tree)
     {
         var diagnostics = tree.GetDiagnostics();
-        return diagnostics.Any(d => d.Severity == DiagnosticSeverity.Error);
+        var hasErrors = diagnostics.Any(d => d.Severity == DiagnosticSeverity.Error);
+        return hasErrors;
     }
 
     private static double CalculateLcom(SyntaxTree tree)
@@ -44,12 +45,11 @@ public class CohesionAnalyser : ICodeAnalyser
         var root = tree.GetCompilationUnitRoot();
         var classes = root.DescendantNodes().OfType<ClassDeclarationSyntax>().ToList();
 
-        if (!classes.Any())
+        if (classes.Count == 0)
         {
-            return 0; // No classes = perfect cohesion
+            return 0;
         }
 
-        // Calculate LCOM for first/main class (or average for multiple)
         var mainClass = classes.First();
         return CalculateClassLcom(mainClass);
     }
@@ -61,10 +61,10 @@ public class CohesionAnalyser : ICodeAnalyser
 
         if (fields.Count == 0 || methods.Count == 0)
         {
-            return 0; // No fields or methods = perfect cohesion
+            return 0;
         }
 
-        int totalFieldAccesses = 0;
+        var totalFieldAccesses = 0;
 
         foreach (var method in methods)
         {
@@ -77,11 +77,10 @@ public class CohesionAnalyser : ICodeAnalyser
             }
         }
 
-        // LCOM2 formula: 1 - (accesses / (methods * fields))
-        double cohesionRatio = (double)totalFieldAccesses / (methods.Count * fields.Count);
-        double lcom = 1 - cohesionRatio;
+        var cohesionRatio = (double)totalFieldAccesses / (methods.Count * fields.Count);
+        var lcom = 1 - cohesionRatio;
 
-        return Math.Max(0, Math.Min(1, lcom)); // Clamp between 0 and 1
+        return Math.Max(0, Math.Min(1, lcom));
     }
 
     private static List<string> GetInstanceFields(ClassDeclarationSyntax classDeclaration)
@@ -93,9 +92,9 @@ public class CohesionAnalyser : ICodeAnalyser
             .Where(f => !f.Modifiers.Any(m => m.IsKind(SyntaxKind.StaticKeyword) ||
                                                m.IsKind(SyntaxKind.ConstKeyword)));
 
-        foreach (var fieldDecl in fieldDeclarations)
+        foreach (var fieldDeclaration in fieldDeclarations)
         {
-            foreach (var variable in fieldDecl.Declaration.Variables)
+            foreach (var variable in fieldDeclaration.Declaration.Variables)
             {
                 fields.Add(variable.Identifier.Text);
             }
