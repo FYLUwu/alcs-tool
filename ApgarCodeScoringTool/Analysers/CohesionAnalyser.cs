@@ -50,7 +50,7 @@ public class CohesionAnalyser : ICodeAnalyser
             return 0;
         }
 
-        var mainClass = classes.First();
+        var mainClass = classes.First(); // ToDo: Was wenn der Code so "schlecht" ist, dass mehrere wichtige Klassen in einer Datei sind?
         return CalculateClassLcom(mainClass);
     }
 
@@ -59,28 +59,34 @@ public class CohesionAnalyser : ICodeAnalyser
         var fields = GetInstanceFields(classDeclaration);
         var methods = GetMethods(classDeclaration);
 
-        if (fields.Count == 0 || methods.Count == 0)
+        var fieldCount = fields.Count;
+        var methodCount = methods.Count;
+
+        if (fieldCount == 0 || methodCount == 0)
         {
             return 0;
         }
 
+        var totalFieldAccesses = GetTotalFieldAccesses(methods, fields);
+
+        var cohesionRatio = (double)totalFieldAccesses / (methodCount * fieldCount);
+        var lcom = 1 - cohesionRatio;
+
+        var limitedLcomValue = Math.Max(0, Math.Min(1, lcom));
+        return limitedLcomValue;
+    }
+
+    private static int GetTotalFieldAccesses(List<MethodDeclarationSyntax> methods, List<string> fields)
+    {
         var totalFieldAccesses = 0;
 
         foreach (var method in methods)
         {
-            foreach (var field in fields)
-            {
-                if (MethodAccessesField(method, field))
-                {
-                    totalFieldAccesses++;
-                }
-            }
+            totalFieldAccesses += fields.Count
+                (field => MethodAccessesField(method, field));
         }
 
-        var cohesionRatio = (double)totalFieldAccesses / (methods.Count * fields.Count);
-        var lcom = 1 - cohesionRatio;
-
-        return Math.Max(0, Math.Min(1, lcom));
+        return totalFieldAccesses;
     }
 
     private static List<string> GetInstanceFields(ClassDeclarationSyntax classDeclaration)
@@ -89,7 +95,7 @@ public class CohesionAnalyser : ICodeAnalyser
 
         var fieldDeclarations = classDeclaration.Members
             .OfType<FieldDeclarationSyntax>()
-            .Where(f => !f.Modifiers.Any(m => m.IsKind(SyntaxKind.StaticKeyword) ||
+            .Where(f => !f.Modifiers.Any(m => m.IsKind(SyntaxKind.StaticKeyword) ||   // ToDo: refactor
                                                m.IsKind(SyntaxKind.ConstKeyword)));
 
         foreach (var fieldDeclaration in fieldDeclarations)

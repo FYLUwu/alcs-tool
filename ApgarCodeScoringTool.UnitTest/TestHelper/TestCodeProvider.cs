@@ -1,10 +1,10 @@
 ﻿namespace ApgarCodeScoringTool.UnitTest.TestHelper;
 
-public static class TestCodeProvider
+public static class TestCodeProvider  // ToDo: Move testData in several folder according to analyser folder structure
 {
-    public static string IdealLengthFile => LoadTestFile("IdealLengthFile.cs");
-    public static string AcceptableLengthFile => LoadTestFile("AcceptableLengthFile.cs");
-    public static string PoorLengthFile => LoadTestFile("PoorLengthFile.cs");
+    public static string IdealLengthFile => LoadTestFile("FileLengthAnalyser/IdealLengthFile.cs");
+    public static string AcceptableLengthFile => LoadTestFile("FileLengthAnalyser/AcceptableLengthFile.cs");
+    public static string PoorLengthFile => LoadTestFile("FileLengthAnalyser/PoorLengthFile.cs");
 
     public static string IdealComplexityFile => LoadTestFile("IdealComplexityFile.cs");
     public static string AcceptableComplexityFile => LoadTestFile("AcceptableComplexityFile.cs");
