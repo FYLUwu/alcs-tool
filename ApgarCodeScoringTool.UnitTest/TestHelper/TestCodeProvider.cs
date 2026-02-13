@@ -2,9 +2,9 @@
 
 public static class TestCodeProvider
 {
-    public static string IdealFile => LoadTestFile("IdealFile.cs");
-    public static string AcceptableFile => LoadTestFile("AcceptableFile.cs");
-    public static string PoorFile => LoadTestFile("PoorFile.cs");
+    public static string IdealFile => LoadTestFile("IdealLengthFile.cs");
+    public static string AcceptableFile => LoadTestFile("AcceptableLengthFile.cs");
+    public static string PoorFile => LoadTestFile("PoorLengthFile.cs");
 
     private static string LoadTestFile(string fileName)
     {

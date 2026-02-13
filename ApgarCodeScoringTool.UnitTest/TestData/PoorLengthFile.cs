@@ -2,7 +2,7 @@
 
 namespace CodeAnalyzerTest;
 
-public class PoorFile
+public class PoorLengthFile
 {
     private int _adjustmentCounter;
     private readonly List<StockAdjustment> _adjustments;
@@ -18,7 +18,7 @@ public class PoorFile
     private decimal _totalInventoryValue;
     private readonly List<Warehouse> _warehouses;
 
-    public PoorFile()
+    public PoorLengthFile()
     {
         _products = new Dictionary<int, Product>();
         _suppliers = new Dictionary<int, Supplier>();

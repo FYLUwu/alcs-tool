@@ -9,14 +9,14 @@
 ///     XML Documentation comment
 ///     Also should be ignored
 /// </summary>
-public class IdealFile
+public class IdealLengthFile
 {
     private int _counter;
     private readonly List<string> _items;
     private string _name;
 
     // Constructor comment
-    public IdealFile(string name)
+    public IdealLengthFile(string name)
     {
         _name = name;
         _items = new List<string>();

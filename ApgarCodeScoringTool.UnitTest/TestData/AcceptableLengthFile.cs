@@ -1,6 +1,6 @@
 ﻿using System.Text;
 
-public class AcceptableFile
+public class AcceptableLengthFile
 {
     private int _productCounter;
     private readonly Dictionary<int, Product> _products;
@@ -12,7 +12,7 @@ public class AcceptableFile
     private decimal _totalInventoryValue;
     private readonly List<Warehouse> _warehouses;
 
-    public AcceptableFile()
+    public AcceptableLengthFile()
     {
         _products = new Dictionary<int, Product>();
         _suppliers = new Dictionary<int, Supplier>();
