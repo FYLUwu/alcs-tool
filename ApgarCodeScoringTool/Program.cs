@@ -35,5 +35,6 @@ public abstract class Program
         services.AddTransient<ICodeAnalyser, CyclomaticComplexityAnalyser>();
         services.AddTransient<ICodeAnalyser, FileLengthAnalyser>();
         services.AddTransient<ICodeAnalyser, NumberOfMethodsAnalyser>();
+        services.AddTransient<ICodeAnalyser, DepthOfNestingAnalyser>();
     }
 }
