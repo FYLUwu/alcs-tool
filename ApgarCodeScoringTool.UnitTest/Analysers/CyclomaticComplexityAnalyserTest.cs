@@ -1,7 +1,9 @@
 ﻿using ApgarCodeScoringTool.Analysers;
 using ApgarCodeScoringTool.Enums;
+using ApgarCodeScoringTool.Services;
 using ApgarCodeScoringTool.UnitTest.TestHelper;
 using AwesomeAssertions;
+using Moq;
 
 namespace ApgarCodeScoringTool.UnitTest.Analysers;
 
@@ -11,10 +13,12 @@ public class CyclomaticComplexityAnalyserTest
     [SetUp]
     public void SetUp()
     {
-        _sut = new CyclomaticComplexityAnalyser();
+        _syntaxTreeService = new Mock<ISyntaxTreeService>();
+        _sut = new CyclomaticComplexityAnalyser(_syntaxTreeService.Object);
     }
 
     private CyclomaticComplexityAnalyser _sut;
+    private Mock<ISyntaxTreeService> _syntaxTreeService;
 
     [TestCase(null)]
     [TestCase("    ")]

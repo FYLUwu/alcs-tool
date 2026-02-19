@@ -11,11 +11,18 @@ public class FileLengthAnalyser : ICodeAnalyser
     private const int ExcellentThreshold = 200;
     private const int AcceptableThreshold = 500;
 
+    private readonly ISyntaxTreeService _syntaxTreeService;
+
     public string AnalyserName => "LoC";
+
+    public FileLengthAnalyser(ISyntaxTreeService syntaxTreeService)
+    {
+        _syntaxTreeService = syntaxTreeService;
+    }
 
     public AnalyserResult Analyse(string fileContent)
     {
-        var tree = SyntaxTreeService.GetSyntaxTree(fileContent);
+        var tree = _syntaxTreeService.GetSyntaxTree(fileContent);
 
         var codeLines = GetCodeLineCount(tree);
 

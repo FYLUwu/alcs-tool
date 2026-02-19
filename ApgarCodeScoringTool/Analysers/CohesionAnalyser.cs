@@ -1,5 +1,6 @@
 ﻿using ApgarCodeScoringTool.Enums;
 using ApgarCodeScoringTool.Models;
+using ApgarCodeScoringTool.Services;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -11,33 +12,23 @@ public class CohesionAnalyser : ICodeAnalyser
     private const double ExcellentThreshold = 0.33;
     private const double AcceptableThreshold = 0.66;
 
+    private readonly ISyntaxTreeService _syntaxTreeService;
+
     public string AnalyserName => "Class Cohesion (LCOM)";
+
+    public CohesionAnalyser(ISyntaxTreeService syntaxTreeService)
+    {
+        _syntaxTreeService = syntaxTreeService;
+    }
 
     public AnalyserResult Analyse(string fileContent)
     {
-        if (string.IsNullOrWhiteSpace(fileContent))
-        {
-            throw new ArgumentNullException(nameof(fileContent));
-        }
-
-        var tree = CSharpSyntaxTree.ParseText(fileContent);
-
-        if (HasErrors(tree))
-        {
-            throw new InvalidDataException(nameof(tree));
-        }
+        var tree = _syntaxTreeService.GetSyntaxTree(fileContent);
 
         var lcom = CalculateLcom(tree);
         var score = CalculateScore(lcom);
 
         return CreateResult(score);
-    }
-
-    private static bool HasErrors(SyntaxTree tree)
-    {
-        var diagnostics = tree.GetDiagnostics();
-        var hasErrors = diagnostics.Any(d => d.Severity == DiagnosticSeverity.Error);
-        return hasErrors;
     }
 
     private static double CalculateLcom(SyntaxTree tree)

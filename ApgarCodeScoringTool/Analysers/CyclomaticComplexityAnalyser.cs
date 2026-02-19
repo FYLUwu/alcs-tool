@@ -13,11 +13,18 @@ public class CyclomaticComplexityAnalyser : ICodeAnalyser
     private const int AcceptableThreshold = 10;
     private const int BaseComplexity = 1;
 
+    private readonly ISyntaxTreeService _syntaxTreeService;
+
     public string AnalyserName => "Cyclomatic Complexity";
+
+    public CyclomaticComplexityAnalyser(ISyntaxTreeService syntaxTreeService)
+    {
+        _syntaxTreeService = syntaxTreeService;
+    }
 
     public AnalyserResult Analyse(string fileContent)
     {
-        var tree = SyntaxTreeService.GetSyntaxTree(fileContent);
+        var tree = _syntaxTreeService.GetSyntaxTree(fileContent);
 
         var complexity = CalculateComplexity(tree);
         var score = CalculateScore(complexity);

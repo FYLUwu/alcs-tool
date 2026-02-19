@@ -1,20 +1,24 @@
 ﻿using ApgarCodeScoringTool.Analysers;
 using ApgarCodeScoringTool.Enums;
+using ApgarCodeScoringTool.Services;
 using ApgarCodeScoringTool.UnitTest.TestHelper;
 using AwesomeAssertions;
+using Moq;
 
 namespace ApgarCodeScoringTool.UnitTest.Analysers;
 
 [TestFixture]
 public class FileLengthAnalyserTest
 {
+    private FileLengthAnalyser _sut;
+    private Mock<ISyntaxTreeService> _syntaxTreeService;
+
     [SetUp]
     public void SetUp()
     {
-        _sut = new FileLengthAnalyser();
+        _syntaxTreeService = new Mock<ISyntaxTreeService>();
+        _sut = new FileLengthAnalyser(_syntaxTreeService.Object);
     }
-
-    private FileLengthAnalyser _sut;
 
     [Test]
     public void FileLengthAnalyser_OnFileUnderTwoHundredLines_ReturnsIdealResult()

@@ -4,8 +4,9 @@ using Microsoft.CodeAnalysis.CSharp;
 namespace ApgarCodeScoringTool.Services;
 
 public class SyntaxTreeService
+    : ISyntaxTreeService
 {
-    public static SyntaxTree GetSyntaxTree(string fileContent)
+    public SyntaxTree GetSyntaxTree(string fileContent)
     {
         if (string.IsNullOrWhiteSpace(fileContent))
         {
@@ -22,7 +23,7 @@ public class SyntaxTreeService
         return tree;
     }
 
-    private static bool HasErrors(SyntaxTree tree)
+    private bool HasErrors(SyntaxTree tree)
     {
         var diagnostics = tree.GetDiagnostics();
         var isContentInvalid = diagnostics.Any(d => d.Severity == DiagnosticSeverity.Error);
