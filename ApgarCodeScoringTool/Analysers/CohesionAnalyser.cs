@@ -41,7 +41,7 @@ public class CohesionAnalyser : ICodeAnalyser
             return 0;
         }
 
-        var mainClass = classes.First(); // ToDo: Was wenn der Code so "schlecht" ist, dass mehrere wichtige Klassen in einer Datei sind?
+        var mainClass = classes.First();
         return CalculateClassLcom(mainClass);
     }
 

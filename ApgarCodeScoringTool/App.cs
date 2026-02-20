@@ -1,6 +1,4 @@
-﻿using System.Diagnostics;
-using ApgarCodeScoringTool.Models;
-using ApgarCodeScoringTool.Services;
+﻿using ApgarCodeScoringTool.Services;
 using ApgarCodeScoringTool.UI;
 
 namespace ApgarCodeScoringTool;
@@ -22,9 +20,11 @@ public class App : IApp
     {
         try
         {
-            if (IsSingleFile(args[0]))
+            var mainArgument = args[0];
+
+            if (IsSingleFile(mainArgument))
             {
-                ProcessFile(args[0]);
+                ProcessFile(mainArgument);
             }
             else
             {
@@ -39,7 +39,7 @@ public class App : IApp
 
     private void ProcessDirectory(string[] args)
     {
-        var allDirectoryFiles = Directory.GetFiles(args[0], "*.cs");
+        var allDirectoryFiles = Directory.GetFiles(args[0], "*.cs", SearchOption.AllDirectories);
 
         foreach (var filePath in allDirectoryFiles)
         {
