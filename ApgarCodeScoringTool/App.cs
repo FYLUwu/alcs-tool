@@ -21,17 +21,30 @@ public class App : IApp
     {
         try
         {
-            var file = args[0];
+            var allDirectoryFiles = Directory.GetFiles(args[0]);
 
-            var fileName = _filePathService.GetFileName(file);
-            var fileContent = _filePathService.GetFileContent(file);
-
-            var report = _fileAnalyserService.Analyse(fileName, fileContent);
-            _consoleUi.DisplayResults(report);
+            foreach (var filePath in allDirectoryFiles)
+            {
+                ProcessFile(filePath);
+            }
         }
         catch (Exception exception)
         {
             _consoleUi.DisplayError(exception);
         }
+    }
+
+    private void ProcessFile(string filePath)
+    {
+        var fileName = _filePathService.GetFileName(filePath);
+        var fileContent = _filePathService.GetFileContent(filePath);
+
+        if (!fileName.EndsWith(".cs"))
+        {
+            return;
+        }
+
+        var report = _fileAnalyserService.Analyse(fileName, fileContent);
+        _consoleUi.DisplayResults(report);
     }
 }
