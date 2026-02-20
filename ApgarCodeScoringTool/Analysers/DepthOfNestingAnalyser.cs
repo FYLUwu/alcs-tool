@@ -1,6 +1,6 @@
 ﻿using ApgarCodeScoringTool.Enums;
 using ApgarCodeScoringTool.Models;
-using ApgarCodeScoringTool.Services;
+using ApgarCodeScoringTool.Analysers.Visitors;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -12,15 +12,7 @@ public class DepthOfNestingAnalyser : ICodeAnalyser
     private const int ExcellentThreshold = 2;
     private const int AcceptableThreshold = 4;
 
-    private readonly ISyntaxTreeService _syntaxTreeService;
-
     public string AnalyserName => "Depth of Nesting";
-
-    public DepthOfNestingAnalyser(ISyntaxTreeService syntaxTreeService)
-    {
-        _syntaxTreeService = syntaxTreeService
-            ?? throw new ArgumentNullException(nameof(syntaxTreeService));
-    }
 
     public AnalyserResult Analyse(string fileContent)
     {
@@ -29,9 +21,15 @@ public class DepthOfNestingAnalyser : ICodeAnalyser
             throw new ArgumentNullException(nameof(fileContent));
         }
 
-        var tree = _syntaxTreeService.GetSyntaxTree(fileContent);
+        var tree = CSharpSyntaxTree.ParseText(fileContent);
 
-        var maxDepth = CalculateMaxNestingDepth(tree);
+        if (HasErrors(tree))
+        {
+            throw new InvalidDataException(nameof(tree));
+        }
+
+        var root = tree.GetCompilationUnitRoot();
+        var maxDepth = CalculateMaxNestingDepth(root);
         var score = CalculateScore(maxDepth);
 
         return new AnalyserResult
@@ -41,10 +39,14 @@ public class DepthOfNestingAnalyser : ICodeAnalyser
         };
     }
 
-    private static int CalculateMaxNestingDepth(SyntaxTree tree)
+    private static bool HasErrors(SyntaxTree tree)
     {
-        var root = tree.GetCompilationUnitRoot();
+        return tree.GetDiagnostics()
+            .Any(d => d.Severity == DiagnosticSeverity.Error);
+    }
 
+    private static int CalculateMaxNestingDepth(CompilationUnitSyntax root)
+    {
         var methods = root.DescendantNodes()
             .OfType<MethodDeclarationSyntax>()
             .ToList();
@@ -55,10 +57,10 @@ public class DepthOfNestingAnalyser : ICodeAnalyser
         }
 
         var maxDepth = 0;
+        var visitor = new NestingDepthVisitor();
 
         foreach (var method in methods)
         {
-            var visitor = new NestingDepthVisitor();
             visitor.Visit(method.Body ?? (SyntaxNode)method.ExpressionBody ?? method);
 
             if (visitor.MaxDepth > maxDepth)
@@ -76,94 +78,4 @@ public class DepthOfNestingAnalyser : ICodeAnalyser
         <= AcceptableThreshold => ApgarScore.Acceptable,
         _ => ApgarScore.Poor
     };
-
-    private sealed class NestingDepthVisitor : CSharpSyntaxWalker
-    {
-        private int _currentDepth;
-        public int MaxDepth { get; private set; }
-
-        public override void VisitIfStatement(IfStatementSyntax node)
-        {
-            Enter();
-            base.VisitIfStatement(node);
-            Exit();
-        }
-
-        public override void VisitElseClause(ElseClauseSyntax node)
-        {
-            Enter();
-            base.VisitElseClause(node);
-            Exit();
-        }
-
-        public override void VisitForStatement(ForStatementSyntax node)
-        {
-            Enter();
-            base.VisitForStatement(node);
-            Exit();
-        }
-
-        public override void VisitForEachStatement(ForEachStatementSyntax node)
-        {
-            Enter();
-            base.VisitForEachStatement(node);
-            Exit();
-        }
-
-        public override void VisitWhileStatement(WhileStatementSyntax node)
-        {
-            Enter();
-            base.VisitWhileStatement(node);
-            Exit();
-        }
-
-        public override void VisitDoStatement(DoStatementSyntax node)
-        {
-            Enter();
-            base.VisitDoStatement(node);
-            Exit();
-        }
-
-        public override void VisitSwitchStatement(SwitchStatementSyntax node)
-        {
-            Enter();
-            base.VisitSwitchStatement(node);
-            Exit();
-        }
-
-        public override void VisitTryStatement(TryStatementSyntax node)
-        {
-            Enter();
-            base.VisitTryStatement(node);
-            Exit();
-        }
-
-        public override void VisitCatchClause(CatchClauseSyntax node)
-        {
-            Enter();
-            base.VisitCatchClause(node);
-            Exit();
-        }
-
-        public override void VisitFinallyClause(FinallyClauseSyntax node)
-        {
-            Enter();
-            base.VisitFinallyClause(node);
-            Exit();
-        }
-
-        private void Enter()
-        {
-            _currentDepth++;
-            if (_currentDepth > MaxDepth)
-            {
-                MaxDepth = _currentDepth;
-            }
-        }
-
-        private void Exit()
-        {
-            _currentDepth--;
-        }
-    }
 }

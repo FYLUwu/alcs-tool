@@ -6,7 +6,9 @@ public class ConsoleUi : IConsoleUi
 {
     public void DisplayResults(AnalysisReport report)
     {
+        Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine($"Analysed file: {report.FileName}\n");
+        Console.ResetColor();
 
         foreach (var result in report.SingleResults)
         {
