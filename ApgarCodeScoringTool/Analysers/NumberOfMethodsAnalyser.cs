@@ -13,7 +13,7 @@ public class NumberOfMethodsAnalyser : ICodeAnalyser
 
     private readonly ISyntaxTreeService _syntaxTreeService;
 
-    public string AnalyserName => "NoM";
+    public string AnalyserName => "Number of Methods";
 
     public NumberOfMethodsAnalyser(ISyntaxTreeService syntaxTreeService)
     {

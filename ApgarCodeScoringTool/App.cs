@@ -1,4 +1,5 @@
-﻿using ApgarCodeScoringTool.Models;
+﻿using System.Diagnostics;
+using ApgarCodeScoringTool.Models;
 using ApgarCodeScoringTool.Services;
 using ApgarCodeScoringTool.UI;
 
@@ -21,11 +22,13 @@ public class App : IApp
     {
         try
         {
-            var allDirectoryFiles = Directory.GetFiles(args[0]);
-
-            foreach (var filePath in allDirectoryFiles)
+            if (IsSingleFile(args[0]))
             {
-                ProcessFile(filePath);
+                ProcessFile(args[0]);
+            }
+            else
+            {
+                ProcessDirectory(args);
             }
         }
         catch (Exception exception)
@@ -34,17 +37,27 @@ public class App : IApp
         }
     }
 
+    private void ProcessDirectory(string[] args)
+    {
+        var allDirectoryFiles = Directory.GetFiles(args[0], "*.cs");
+
+        foreach (var filePath in allDirectoryFiles)
+        {
+            ProcessFile(filePath);
+        }
+    }
+
     private void ProcessFile(string filePath)
     {
         var fileName = _filePathService.GetFileName(filePath);
         var fileContent = _filePathService.GetFileContent(filePath);
 
-        if (!fileName.EndsWith(".cs"))
-        {
-            return;
-        }
-
         var report = _fileAnalyserService.Analyse(fileName, fileContent);
         _consoleUi.DisplayResults(report);
+    }
+
+    private static bool IsSingleFile(string argument)
+    {
+        return argument.EndsWith(".cs", StringComparison.OrdinalIgnoreCase);
     }
 }

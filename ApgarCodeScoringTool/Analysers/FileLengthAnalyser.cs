@@ -13,7 +13,7 @@ public class FileLengthAnalyser : ICodeAnalyser
 
     private readonly ISyntaxTreeService _syntaxTreeService;
 
-    public string AnalyserName => "LoC";
+    public string AnalyserName => "File Length";
 
     public FileLengthAnalyser(ISyntaxTreeService syntaxTreeService)
     {
