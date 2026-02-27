@@ -30,6 +30,7 @@ public abstract class Program
         services.AddSingleton<IFileAnalyserService, FileAnalyserService>();
         services.AddSingleton<IFilePathService, FilePathService>();
         services.AddSingleton<ISyntaxTreeService, SyntaxTreeService>();
+        services.AddSingleton<IDirectoryService, DirectoryService>();
 
         services.AddTransient<ICodeAnalyser, CohesionAnalyser>();
         services.AddTransient<ICodeAnalyser, CyclomaticComplexityAnalyser>();

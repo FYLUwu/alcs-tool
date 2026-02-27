@@ -8,12 +8,15 @@ public class App : IApp
     private readonly IFileAnalyserService _fileAnalyserService;
     private readonly IConsoleUi _consoleUi;
     private readonly IFilePathService _filePathService;
+    private readonly IDirectoryService _directoryService;
 
-    public App(IFileAnalyserService fileAnalyserService, IConsoleUi consoleUi, IFilePathService filePathService)
+    public App(IFileAnalyserService fileAnalyserService, IConsoleUi consoleUi, IFilePathService filePathService, IDirectoryService directoryService)
     {
         _fileAnalyserService = fileAnalyserService;
         _consoleUi = consoleUi;
         _filePathService = filePathService;
+        _directoryService = directoryService;
+
     }
 
     public void Run(string[] args)
@@ -39,7 +42,7 @@ public class App : IApp
 
     private void ProcessDirectory(string[] args)
     {
-        var allDirectoryFiles = Directory.GetFiles(args[0], "*.cs", SearchOption.AllDirectories);
+        var allDirectoryFiles = _directoryService.GetAllFilesInDirectory(args);
 
         foreach (var filePath in allDirectoryFiles)
         {
