@@ -11,5 +11,8 @@ public class AnalysisReport
         get { return SingleResults?.Sum(e => (int)e.Score) ?? 0; }
     }
 
-    public int MaxScore => SingleResults?.Count * (int)ApgarScore.Ideal ?? 0;
+    public int MaxScore
+    {
+        get { return SingleResults?.Count * (int)ApgarScore.Ideal ?? 0; }
+    }
 }
