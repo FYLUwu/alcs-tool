@@ -3,6 +3,7 @@ using ApgarCodeScoringTool.Enums;
 using ApgarCodeScoringTool.Services;
 using ApgarCodeScoringTool.UnitTest.TestHelper;
 using AwesomeAssertions;
+using Microsoft.CodeAnalysis.CSharp;
 using Moq;
 
 namespace ApgarCodeScoringTool.UnitTest.Analysers;
@@ -23,6 +24,9 @@ public class FileLengthAnalyserTest
     [Test]
     public void FileLengthAnalyser_OnFileUnderTwoHundredLines_ReturnsIdealResult()
     {
+        var tree = CSharpSyntaxTree.ParseText(TestCodeProvider.IdealLengthFile);
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(TestCodeProvider.IdealLengthFile)).Returns(tree);
+
         var actual = _sut.Analyse(TestCodeProvider.IdealLengthFile);
 
         actual.Score.Should().Be(ApgarScore.Ideal);
@@ -31,6 +35,9 @@ public class FileLengthAnalyserTest
     [Test]
     public void FileLengthAnalyser_OnFileOverTwoHundredAndUnderFiveHundredLines_ReturnsExpected()
     {
+        var tree = CSharpSyntaxTree.ParseText(TestCodeProvider.AcceptableLengthFile);
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(TestCodeProvider.AcceptableLengthFile)).Returns(tree);
+
         var actual = _sut.Analyse(TestCodeProvider.AcceptableLengthFile);
 
         actual.Score.Should().Be(ApgarScore.Acceptable);
@@ -39,6 +46,9 @@ public class FileLengthAnalyserTest
     [Test]
     public void FileLengthAnalyser_OnFileOverFiveHundredLines_ReturnsExpected()
     {
+        var tree = CSharpSyntaxTree.ParseText(TestCodeProvider.PoorLengthFile);
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(TestCodeProvider.PoorLengthFile)).Returns(tree);
+
         var actual = _sut.Analyse(TestCodeProvider.PoorLengthFile);
 
         actual.Score.Should().Be(ApgarScore.Poor);
@@ -48,6 +58,8 @@ public class FileLengthAnalyserTest
     [TestCase("    ")]
     public void FileLengthAnalyser_FileContentIsNullOrWhitespace_Throws(string? fileContent)
     {
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(fileContent!)).Throws<ArgumentNullException>();
+
         var action = () => _sut.Analyse(fileContent!);
 
         action.Should().Throw<ArgumentNullException>();
@@ -65,6 +77,8 @@ public class FileLengthAnalyserTest
                                              // Comment5
                                              // Comment6
                                            """;
+        var tree = CSharpSyntaxTree.ParseText(onlyCommentsContent);
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(onlyCommentsContent)).Returns(tree);
 
         var actual = _sut.Analyse(onlyCommentsContent);
 
@@ -85,6 +99,7 @@ public class FileLengthAnalyserTest
                                             num = calculate()
                                             print(num)
                                   """;
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(pythonCode)).Throws<InvalidDataException>();
 
         var act = () => _sut.Analyse(pythonCode);
 
@@ -103,6 +118,7 @@ public class FileLengthAnalyserTest
                                            public int Score { get; init; }
                                         }
                                        """;
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(syntaxErrorCode)).Throws<InvalidDataException>();
 
         var act = () => _sut.Analyse(syntaxErrorCode);
 

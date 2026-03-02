@@ -11,13 +11,12 @@ public class ConsoleUi : IConsoleUi
         AnsiConsole.Write(new Rule());
 
         var titlePanel = CreateTitlePanel(report);
-        var table = CreateTable();
         var totalScorePanel = CreateTotalScorePanel(report);
+        var resultTable = CreateResultTable();
 
-        EnrichResultTable(report, table);
+        EnrichResultTable(report, resultTable);
 
-        var resultPanel = CreateResultPanel(titlePanel, table, totalScorePanel);
-
+        var resultPanel = CreateResultPanel(titlePanel, resultTable, totalScorePanel);
         AnsiConsole.Write(Align.Center(resultPanel));
     }
 
@@ -71,7 +70,7 @@ public class ConsoleUi : IConsoleUi
         return totalScorePanel;
     }
 
-    private static Table CreateTable()
+    private static Table CreateResultTable()
     {
         var table = new Table()
             .AddColumn("Analyser").LeftAligned()

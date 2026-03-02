@@ -6,9 +6,9 @@ public static class TestCodeProvider  // ToDo: Move testData in several folder a
     public static string AcceptableLengthFile => LoadTestFile("FileLengthAnalyser/AcceptableLengthFile.cs");
     public static string PoorLengthFile => LoadTestFile("FileLengthAnalyser/PoorLengthFile.cs");
 
-    public static string IdealComplexityFile => LoadTestFile("IdealComplexityFile.cs");
-    public static string AcceptableComplexityFile => LoadTestFile("AcceptableComplexityFile.cs");
-    public static string PoorComplexityFile => LoadTestFile("PoorComplexityFile.cs");
+    public static string IdealComplexityFile => LoadTestFile("CyclomaticComplexityAnalyser/IdealComplexityFile.cs");
+    public static string AcceptableComplexityFile => LoadTestFile("CyclomaticComplexityAnalyser/AcceptableComplexityFile.cs");
+    public static string PoorComplexityFile => LoadTestFile("CyclomaticComplexityAnalyser/PoorComplexityFile.cs");
 
     private static string LoadTestFile(string fileName)
     {

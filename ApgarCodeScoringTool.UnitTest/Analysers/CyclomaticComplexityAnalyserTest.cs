@@ -3,6 +3,7 @@ using ApgarCodeScoringTool.Enums;
 using ApgarCodeScoringTool.Services;
 using ApgarCodeScoringTool.UnitTest.TestHelper;
 using AwesomeAssertions;
+using Microsoft.CodeAnalysis.CSharp;
 using Moq;
 
 namespace ApgarCodeScoringTool.UnitTest.Analysers;
@@ -24,6 +25,8 @@ public class CyclomaticComplexityAnalyserTest
     [TestCase("    ")]
     public void CyclomaticComplexityAnalyser_WhenFileContentIsNullOrEmpty_Throws(string? fileContent)
     {
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(fileContent!)).Throws<ArgumentNullException>();
+
         var act = () => _sut.Analyse(fileContent!);
 
         act.Should().Throw<ArgumentNullException>();
@@ -41,6 +44,8 @@ public class CyclomaticComplexityAnalyserTest
                                              // Comment5
                                              // Comment6
                                            """;
+        var tree = CSharpSyntaxTree.ParseText(onlyCommentsContent);
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(onlyCommentsContent)).Returns(tree);
 
         var actual = _sut.Analyse(onlyCommentsContent);
 
@@ -61,6 +66,7 @@ public class CyclomaticComplexityAnalyserTest
                                             num = calculate()
                                             print(num)
                                   """;
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(pythonCode)).Throws<InvalidDataException>();
 
         var act = () => _sut.Analyse(pythonCode);
 
@@ -79,6 +85,7 @@ public class CyclomaticComplexityAnalyserTest
                                            public int Score { get; init; }
                                         }
                                        """;
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(syntaxErrorCode)).Throws<InvalidDataException>();
 
         var act = () => _sut.Analyse(syntaxErrorCode);
 
@@ -88,6 +95,8 @@ public class CyclomaticComplexityAnalyserTest
     [Test]
     public void CyclomaticComplexityAnalyser_fileContentHasLowComplexity_ReturnsExpected()
     {
+        var tree = CSharpSyntaxTree.ParseText(TestCodeProvider.IdealComplexityFile);
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(TestCodeProvider.IdealComplexityFile)).Returns(tree);
         var actual = _sut.Analyse(TestCodeProvider.IdealComplexityFile);
 
         actual.Score.Should().Be(ApgarScore.Ideal);
@@ -96,6 +105,8 @@ public class CyclomaticComplexityAnalyserTest
     [Test]
     public void CyclomaticComplexityAnalyser_fileContentHasMediumComplexity_ReturnsExpected()
     {
+        var tree = CSharpSyntaxTree.ParseText(TestCodeProvider.AcceptableComplexityFile);
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(TestCodeProvider.AcceptableComplexityFile)).Returns(tree);
         var actual = _sut.Analyse(TestCodeProvider.AcceptableComplexityFile);
 
         actual.Score.Should().Be(ApgarScore.Acceptable);
@@ -104,6 +115,8 @@ public class CyclomaticComplexityAnalyserTest
     [Test]
     public void CyclomaticComplexityAnalyser_fileContentHasHighComplexity_ReturnsExpected()
     {
+        var tree = CSharpSyntaxTree.ParseText(TestCodeProvider.PoorComplexityFile);
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(TestCodeProvider.PoorComplexityFile)).Returns(tree);
         var actual = _sut.Analyse(TestCodeProvider.PoorComplexityFile);
 
         actual.Score.Should().Be(ApgarScore.Poor);
