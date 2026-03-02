@@ -1,6 +1,5 @@
 ﻿using ApgarCodeScoringTool.Models;
 using Spectre.Console;
-using Spectre.Console.Rendering;
 
 namespace ApgarCodeScoringTool.UI;
 
@@ -20,6 +19,9 @@ public class ConsoleUi : IConsoleUi
         AnsiConsole.Write(Align.Center(resultPanel));
     }
 
+    /// <summary>
+    /// Alternative Method for DisplayResults with simpler formatting.
+    /// </summary>
     // public void DisplayResultsWithoutFormatting(AnalysisReport report)
     // {
     //     Console.ForegroundColor = ConsoleColor.Green;
