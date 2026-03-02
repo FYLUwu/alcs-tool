@@ -73,4 +73,61 @@ public class CohesionAnalyserTest
 
         act.Should().Throw<InvalidDataException>();
     }
+
+    [Test]
+    public void CohesionAnalyser_fileContentHasLowComplexity_ReturnsExpected()
+    {
+        var tree = CSharpSyntaxTree.ParseText(TestCodeProvider.IdealCohesionFile);
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(TestCodeProvider.IdealCohesionFile)).Returns(tree);
+
+        var actual = _sut.Analyse(TestCodeProvider.IdealCohesionFile);
+
+        actual.Score.Should().Be(ApgarScore.Ideal);
+    }
+
+    [Test]
+    public void CohesionAnalyser_fileContentHasMediumComplexity_ReturnsExpected()
+    {
+        var tree = CSharpSyntaxTree.ParseText(TestCodeProvider.AcceptableCohesionFile);
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(TestCodeProvider.AcceptableCohesionFile)).Returns(tree);
+
+        var actual = _sut.Analyse(TestCodeProvider.AcceptableCohesionFile);
+
+        actual.Score.Should().Be(ApgarScore.Acceptable);
+    }
+
+    [Test]
+    public void CohesionAnalyser_fileContentHasHighComplexity_ReturnsExpected()
+    {
+        var tree = CSharpSyntaxTree.ParseText(TestCodeProvider.PoorCohesionFile);
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(TestCodeProvider.PoorCohesionFile)).Returns(tree);
+
+        var actual = _sut.Analyse(TestCodeProvider.PoorCohesionFile);
+
+        actual.Score.Should().Be(ApgarScore.Poor);
+    }
+
+    [Test]
+    public void CohesionAnalyser_OnEmptyFile_ReturnsExpected()
+    {
+        const string emptyFile = "";
+        var tree = CSharpSyntaxTree.ParseText(emptyFile);
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(emptyFile)).Returns(tree);
+
+        var actual = _sut.Analyse(emptyFile);
+
+        actual.Score.Should().Be(ApgarScore.Ideal);
+    }
+
+    [Test]
+    public void CohesionAnalyser_OnEmptyClass_ReturnsExpected()
+    {
+        const string emptyClass = "public class Program {}";
+        var tree = CSharpSyntaxTree.ParseText(emptyClass);
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(emptyClass)).Returns(tree);
+
+        var actual = _sut.Analyse(emptyClass);
+
+        actual.Score.Should().Be(ApgarScore.Ideal);
+    }
 }

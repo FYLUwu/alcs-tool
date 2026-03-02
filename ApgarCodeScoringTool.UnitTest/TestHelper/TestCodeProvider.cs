@@ -10,6 +10,10 @@ public static class TestCodeProvider  // ToDo: Move testData in several folder a
     public static string AcceptableComplexityFile => LoadTestFile("CyclomaticComplexityAnalyser/AcceptableComplexityFile.cs");
     public static string PoorComplexityFile => LoadTestFile("CyclomaticComplexityAnalyser/PoorComplexityFile.cs");
 
+    public static string IdealCohesionFile => LoadTestFile("CohesionAnalyser/IdealCohesionFile.cs");
+    public static string AcceptableCohesionFile => LoadTestFile("CohesionAnalyser/AcceptableCohesionFile.cs");
+    public static string PoorCohesionFile => LoadTestFile("CohesionAnalyser/PoorCohesionFile.cs");
+
     public static string OnlyCommentsFile => LoadTestFile("Common/OnlyCommentsFile.cs");
     public static string SyntaxErrorFile => LoadTestFile("Common/SyntaxErrorFile.cs");
 

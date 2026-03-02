@@ -79,6 +79,7 @@ public class CyclomaticComplexityAnalyserTest
     {
         var tree = CSharpSyntaxTree.ParseText(TestCodeProvider.IdealComplexityFile);
         _syntaxTreeService.Setup(x => x.GetSyntaxTree(TestCodeProvider.IdealComplexityFile)).Returns(tree);
+
         var actual = _sut.Analyse(TestCodeProvider.IdealComplexityFile);
 
         actual.Score.Should().Be(ApgarScore.Ideal);
@@ -89,6 +90,7 @@ public class CyclomaticComplexityAnalyserTest
     {
         var tree = CSharpSyntaxTree.ParseText(TestCodeProvider.AcceptableComplexityFile);
         _syntaxTreeService.Setup(x => x.GetSyntaxTree(TestCodeProvider.AcceptableComplexityFile)).Returns(tree);
+
         var actual = _sut.Analyse(TestCodeProvider.AcceptableComplexityFile);
 
         actual.Score.Should().Be(ApgarScore.Acceptable);
@@ -99,6 +101,7 @@ public class CyclomaticComplexityAnalyserTest
     {
         var tree = CSharpSyntaxTree.ParseText(TestCodeProvider.PoorComplexityFile);
         _syntaxTreeService.Setup(x => x.GetSyntaxTree(TestCodeProvider.PoorComplexityFile)).Returns(tree);
+
         var actual = _sut.Analyse(TestCodeProvider.PoorComplexityFile);
 
         actual.Score.Should().Be(ApgarScore.Poor);
