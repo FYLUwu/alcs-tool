@@ -35,19 +35,10 @@ public class CyclomaticComplexityAnalyserTest
     [Test]
     public void CyclomaticComplexityAnalyser_FileContentOnlyContainsComments_ReturnsExpectedResult()
     {
-        const string onlyCommentsContent = """
-                                             // Comment0
-                                             // Comment1
-                                             // Comment2
-                                             // Comment3
-                                             // Comment4
-                                             // Comment5
-                                             // Comment6
-                                           """;
-        var tree = CSharpSyntaxTree.ParseText(onlyCommentsContent);
-        _syntaxTreeService.Setup(x => x.GetSyntaxTree(onlyCommentsContent)).Returns(tree);
+        var tree = CSharpSyntaxTree.ParseText(TestCodeProvider.OnlyCommentsFile);
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(TestCodeProvider.OnlyCommentsFile)).Returns(tree);
 
-        var actual = _sut.Analyse(onlyCommentsContent);
+        var actual = _sut.Analyse(TestCodeProvider.OnlyCommentsFile);
 
         actual.Score.Should().Be(ApgarScore.Ideal);
     }
@@ -76,18 +67,9 @@ public class CyclomaticComplexityAnalyserTest
     [Test]
     public void CyclomaticComplexityAnalyser_WhenFileContentHasSyntaxErrors_Throws()
     {
-        const string syntaxErrorCode = """
-                                        namespace ApgarCodeScoringTool.Models;
+        _syntaxTreeService.Setup(x => x.GetSyntaxTree(TestCodeProvider.SyntaxErrorFile)).Throws<InvalidDataException>();
 
-                                        public class AnalyserResult
-                                        {
-                                           public required string AnalyserName { get; init;
-                                           public int Score { get; init; }
-                                        }
-                                       """;
-        _syntaxTreeService.Setup(x => x.GetSyntaxTree(syntaxErrorCode)).Throws<InvalidDataException>();
-
-        var act = () => _sut.Analyse(syntaxErrorCode);
+        var act = () => _sut.Analyse(TestCodeProvider.SyntaxErrorFile);
 
         act.Should().Throw<InvalidDataException>();
     }

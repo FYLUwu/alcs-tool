@@ -86,7 +86,7 @@ public class CohesionAnalyser : ICodeAnalyser
 
         var fieldDeclarations = classDeclaration.Members
             .OfType<FieldDeclarationSyntax>()
-            .Where(f => !f.Modifiers.Any(m => m.IsKind(SyntaxKind.StaticKeyword) ||   // ToDo: refactor
+            .Where(f => !f.Modifiers.Any(m => m.IsKind(SyntaxKind.StaticKeyword) ||
                                                m.IsKind(SyntaxKind.ConstKeyword)));
 
         foreach (var fieldDeclaration in fieldDeclarations)
