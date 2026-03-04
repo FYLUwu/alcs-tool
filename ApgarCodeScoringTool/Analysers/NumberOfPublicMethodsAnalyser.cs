@@ -7,16 +7,16 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace ApgarCodeScoringTool.Analysers;
 
-public class NumberOfMethodsAnalyser : ICodeAnalyser
+public class NumberOfPublicMethodsAnalyser : ICodeAnalyser
 {
     private const int ExcellentThreshold = 10;
     private const int AcceptableThreshold = 20;
 
     private readonly ISyntaxTreeService _syntaxTreeService;
 
-    public string AnalyserName => "Number of Methods";
+    public string AnalyserName => "Number of public Methods";
 
-    public NumberOfMethodsAnalyser(ISyntaxTreeService syntaxTreeService)
+    public NumberOfPublicMethodsAnalyser(ISyntaxTreeService syntaxTreeService)
     {
         _syntaxTreeService = syntaxTreeService;
     }
