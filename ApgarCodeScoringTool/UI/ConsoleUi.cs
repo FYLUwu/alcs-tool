@@ -1,43 +1,79 @@
-﻿using ApgarCodeScoringTool.Models;
+﻿using ApgarCodeScoringTool.Enums;
+using ApgarCodeScoringTool.Models;
 using Spectre.Console;
 
 namespace ApgarCodeScoringTool.UI;
 
 public class ConsoleUi : IConsoleUi
 {
-    public void DisplayResults(AnalysisReport report)
-    {
-        AnsiConsole.Write(new Rule());
-
-        var titlePanel = CreateTitlePanel(report);
-        var totalScorePanel = CreateTotalScorePanel(report);
-        var resultTable = CreateResultTable();
-
-        EnrichResultTable(report, resultTable);
-
-        var resultPanel = CreateResultPanel(titlePanel, resultTable, totalScorePanel);
-        AnsiConsole.Write(Align.Center(resultPanel));
-    }
+    // public void DisplayResults(AnalysisReport report)
+    // {
+    //     AnsiConsole.Write(new Rule());
+    //
+    //     var titlePanel = CreateTitlePanel(report);
+    //     var totalScorePanel = CreateTotalScorePanel(report);
+    //     var resultTable = CreateResultTable();
+    //
+    //     EnrichResultTable(report, resultTable);
+    //
+    //     var resultPanel = CreateResultPanel(titlePanel, resultTable, totalScorePanel);
+    //     AnsiConsole.Write(Align.Center(resultPanel));
+    // }
 
     /// <summary>
     /// Alternative Method for DisplayResults with simpler formatting.
     /// </summary>
-    // public void DisplayResultsWithoutFormatting(AnalysisReport report)
-    // {
-    //     Console.ForegroundColor = ConsoleColor.Green;
-    //     Console.WriteLine($"Analysed file: {report.FileName}\n");
-    //     Console.ResetColor();
-    //
-    //     foreach (var result in report.SingleResults)
-    //     {
-    //         var score = (int)result.Score;
-    //         Console.WriteLine($"{result.AnalyserName}: {score}");
-    //     }
-    //
-    //     Console.WriteLine("--------------------------------------------------------");
-    //     Console.WriteLine($"Total score: {report.FullScore}/{report.MaxScore}");
-    //     Console.WriteLine("--------------------------------------------------------");
-    // }
+    public void DisplayResults(AnalysisReport report)
+    {
+        Console.ForegroundColor = GetCaptionColor(report);
+        Console.WriteLine($"{report.FileName} : {report.FullScore}/{report.MaxScore}");
+        Console.ResetColor();
+
+        foreach (var result in report.SingleResults)
+        {
+            var score = (int)result.Score;
+            Console.Write($"- {result.AnalyserName}: ");
+            Console.ForegroundColor  = GetForegroundColor(result.Score);
+            Console.WriteLine($"{score}");
+            Console.ResetColor();
+        }
+
+        Console.WriteLine();
+        //
+        // Console.WriteLine("--------------------------------------------------------");
+        // Console.WriteLine($"Total score: {report.FullScore}/{report.MaxScore}");
+        // Console.WriteLine("--------------------------------------------------------");
+    }
+
+    private static ConsoleColor GetForegroundColor(ApgarScore score)
+    {
+        if (score >= ApgarScore.Ideal)
+        {
+            return ConsoleColor.Green;
+        }
+
+        if (score >= ApgarScore.Acceptable)
+        {
+            return ConsoleColor.Yellow;
+        }
+
+        return ConsoleColor.Red;
+    }
+
+    private static ConsoleColor GetCaptionColor(AnalysisReport report)
+    {
+        if (report.FullScore >= 8)
+        {
+            return ConsoleColor.Green;
+        }
+
+        if (report.FullScore >= 5)
+        {
+            return ConsoleColor.Yellow;
+        }
+
+        return ConsoleColor.Red;
+    }
 
     private static void EnrichResultTable(AnalysisReport report, Table table)
     {

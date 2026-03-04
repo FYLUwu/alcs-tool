@@ -6,4 +6,12 @@ public class DirectoryService : IDirectoryService
     {
         return Directory.GetFiles(args[0], "*.cs", SearchOption.AllDirectories);
     }
+
+    public string[] GetAllFilesInDirectory(string pathPattern)
+    {
+        var path = Path.GetDirectoryName(pathPattern);
+        var pattern = Path.GetFileName(pathPattern);
+
+        return Directory.GetFiles(path, pattern, SearchOption.AllDirectories);
+    }
 }

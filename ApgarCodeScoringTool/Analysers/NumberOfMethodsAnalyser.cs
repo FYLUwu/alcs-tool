@@ -1,6 +1,7 @@
 ﻿using ApgarCodeScoringTool.Enums;
 using ApgarCodeScoringTool.Models;
 using ApgarCodeScoringTool.Services;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
@@ -28,6 +29,7 @@ public class NumberOfMethodsAnalyser : ICodeAnalyser
 
         var methods = root.DescendantNodes()
             .OfType<MethodDeclarationSyntax>()
+            .Where(m => m.Modifiers.Any(mod => mod.IsKind(SyntaxKind.PublicKeyword)))
             .ToList();
 
         var score = CalculateScore(methods.Count);

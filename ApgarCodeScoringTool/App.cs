@@ -5,18 +5,18 @@ namespace ApgarCodeScoringTool;
 
 public class App : IApp
 {
-    private readonly IFileAnalyserService _fileAnalyserService;
     private readonly IConsoleUi _consoleUi;
-    private readonly IFilePathService _filePathService;
     private readonly IDirectoryService _directoryService;
+    private readonly IFileAnalyserService _fileAnalyserService;
+    private readonly IFilePathService _filePathService;
 
-    public App(IFileAnalyserService fileAnalyserService, IConsoleUi consoleUi, IFilePathService filePathService, IDirectoryService directoryService)
+    public App(IFileAnalyserService fileAnalyserService, IConsoleUi consoleUi, IFilePathService filePathService,
+        IDirectoryService directoryService)
     {
         _fileAnalyserService = fileAnalyserService;
         _consoleUi = consoleUi;
         _filePathService = filePathService;
         _directoryService = directoryService;
-
     }
 
     public void Run(string[] args)
@@ -25,14 +25,7 @@ public class App : IApp
         {
             var mainArgument = args[0];
 
-            if (IsSingleFile(mainArgument))
-            {
-                ProcessFile(mainArgument);
-            }
-            else
-            {
-                ProcessDirectory(args);
-            }
+            ProcessFiles(mainArgument);
         }
         catch (Exception exception)
         {
@@ -40,9 +33,9 @@ public class App : IApp
         }
     }
 
-    private void ProcessDirectory(string[] args)
+    private void ProcessFiles(string pathPattern)
     {
-        var allDirectoryFiles = _directoryService.GetAllFilesInDirectory(args);
+        var allDirectoryFiles = _directoryService.GetAllFilesInDirectory(pathPattern);
 
         foreach (var filePath in allDirectoryFiles)
         {
@@ -57,10 +50,5 @@ public class App : IApp
 
         var report = _fileAnalyserService.Analyse(fileName, fileContent);
         _consoleUi.DisplayResults(report);
-    }
-
-    private static bool IsSingleFile(string argument)
-    {
-        return argument.EndsWith(".cs", StringComparison.OrdinalIgnoreCase);
     }
 }
