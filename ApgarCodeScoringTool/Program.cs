@@ -1,4 +1,5 @@
-﻿using ApgarCodeScoringTool.Analysers;
+﻿using System.CommandLine;
+using ApgarCodeScoringTool.Analysers;
 using ApgarCodeScoringTool.Builders;
 using ApgarCodeScoringTool.Services;
 using ApgarCodeScoringTool.UI;
@@ -9,17 +10,31 @@ namespace ApgarCodeScoringTool;
 
 public abstract class Program
 {
-    public static void Main(string[] args)
+    public static int Main(string[] args)
     {
-        var host = Host.CreateDefaultBuilder()
-            .ConfigureServices((_, services) =>
-            {
-                ConfigureServices(services);
-            })
-            .Build();
+        Argument<string> filePath = new("filePath");
+        Option<bool> quietOption = new("--quiet", "-q");
 
-        var app = host.Services.GetRequiredService<IApp>();
-        app.Run(args);
+        var rootCommand = new RootCommand();
+        rootCommand.Arguments.Add(filePath);
+        rootCommand.Options.Add(quietOption);
+
+        rootCommand.SetAction(parseResult =>
+        {
+            var parsedFilePath = parseResult.GetValue(filePath);
+            var parsedQuietOption = parseResult.GetValue(quietOption);
+
+            var host = Host.CreateDefaultBuilder()
+                .ConfigureServices((_, services) => { ConfigureServices(services); })
+                .Build();
+
+            var app = host.Services.GetRequiredService<IApp>();
+            app.Run(parsedFilePath!, parsedQuietOption);
+
+            return 0;
+        });
+
+        return rootCommand.Parse(args).Invoke();
     }
 
     private static void ConfigureServices(IServiceCollection services)

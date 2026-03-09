@@ -19,13 +19,11 @@ public class App : IApp
         _directoryService = directoryService;
     }
 
-    public void Run(string[] args)
+    public void Run(string filePath, bool isQuiet)
     {
         try
         {
-            var mainArgument = args[0];
-
-            ProcessFiles(mainArgument);
+            ProcessFiles(filePath, isQuiet);
         }
         catch (Exception exception)
         {
@@ -33,22 +31,22 @@ public class App : IApp
         }
     }
 
-    private void ProcessFiles(string pathPattern)
+    private void ProcessFiles(string filePath, bool isQuiet)
     {
-        var allDirectoryFiles = _directoryService.GetAllFilesInDirectory(pathPattern);
+        var allDirectoryFiles = _directoryService.GetAllFilesInDirectory(filePath);
 
-        foreach (var filePath in allDirectoryFiles)
+        foreach (var path in allDirectoryFiles)
         {
-            ProcessFile(filePath);
+            ProcessFile(path, isQuiet);
         }
     }
 
-    private void ProcessFile(string filePath)
+    private void ProcessFile(string filePath, bool isQuiet)
     {
         var fileName = _filePathService.GetFileName(filePath);
         var fileContent = _filePathService.GetFileContent(filePath);
 
         var report = _fileAnalyserService.Analyse(fileName, fileContent);
-        _consoleUi.DisplayResults(report);
+        _consoleUi.DisplayResults(report, isQuiet);
     }
 }
