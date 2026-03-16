@@ -12,6 +12,11 @@ public class DirectoryService : IDirectoryService
         var path = Path.GetDirectoryName(pathPattern);
         var pattern = Path.GetFileName(pathPattern);
 
+        if (path == null)
+        {
+            return [];
+        }
+
         return Directory.GetFiles(path, pattern, SearchOption.AllDirectories);
     }
 }

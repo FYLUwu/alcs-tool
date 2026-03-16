@@ -12,8 +12,14 @@ public abstract class Program
 {
     public static int Main(string[] args)
     {
-        Argument<string> filePath = new("filePath");
-        Option<bool> quietOption = new("--quiet", "-q");
+        Argument<string> filePath = new("Filepath to analyse")
+        {
+            Description = "File or Directory to analyse."
+        };
+        Option<bool> quietOption = new("--quiet", "-q")
+        {
+            Description = "Use short output."
+        };
 
         var rootCommand = new RootCommand();
         rootCommand.Arguments.Add(filePath);

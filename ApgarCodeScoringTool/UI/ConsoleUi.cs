@@ -29,32 +29,22 @@ public class ConsoleUi : IConsoleUi
 
     private static ConsoleColor GetForegroundColor(ApgarScore score)
     {
-        if (score >= ApgarScore.Ideal)
+        return score switch
         {
-            return ConsoleColor.Green;
-        }
-
-        if (score >= ApgarScore.Acceptable)
-        {
-            return ConsoleColor.Yellow;
-        }
-
-        return ConsoleColor.Red;
+            >= ApgarScore.Ideal => ConsoleColor.Green,
+            >= ApgarScore.Acceptable => ConsoleColor.Yellow,
+            _ => ConsoleColor.Red
+        };
     }
 
     private static ConsoleColor GetCaptionColor(AnalysisReport report)
     {
-        if (report.FullScore >= 8)
+        return report.FullScore switch
         {
-            return ConsoleColor.Green;
-        }
-
-        if (report.FullScore >= 5)
-        {
-            return ConsoleColor.Yellow;
-        }
-
-        return ConsoleColor.Red;
+            >= 8 => ConsoleColor.Green,
+            >= 5 => ConsoleColor.Yellow,
+            _ => ConsoleColor.Red
+        };
     }
 
     public void DisplayError(Exception exception)
