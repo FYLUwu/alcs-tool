@@ -3,22 +3,13 @@ using ApgarCodeScoringTool.UI;
 
 namespace ApgarCodeScoringTool;
 
-public class App : IApp
+public class App(
+    IFileAnalyserService fileAnalyserService,
+    IConsoleUi consoleUi,
+    IFilePathService filePathService,
+    IDirectoryService directoryService)
+    : IApp
 {
-    private readonly IConsoleUi _consoleUi;
-    private readonly IDirectoryService _directoryService;
-    private readonly IFileAnalyserService _fileAnalyserService;
-    private readonly IFilePathService _filePathService;
-
-    public App(IFileAnalyserService fileAnalyserService, IConsoleUi consoleUi, IFilePathService filePathService,
-        IDirectoryService directoryService)
-    {
-        _fileAnalyserService = fileAnalyserService;
-        _consoleUi = consoleUi;
-        _filePathService = filePathService;
-        _directoryService = directoryService;
-    }
-
     public void Run(string filePath, bool isQuiet)
     {
         try
@@ -27,13 +18,13 @@ public class App : IApp
         }
         catch (Exception exception)
         {
-            _consoleUi.DisplayError(exception);
+            consoleUi.DisplayError(exception);
         }
     }
 
     private void ProcessFiles(string filePath, bool isQuiet)
     {
-        var allDirectoryFiles = _directoryService.GetAllFilesInDirectory(filePath);
+        var allDirectoryFiles = directoryService.GetAllFilesInDirectory(filePath);
 
         foreach (var path in allDirectoryFiles)
         {
@@ -43,10 +34,10 @@ public class App : IApp
 
     private void ProcessFile(string filePath, bool isQuiet)
     {
-        var fileName = _filePathService.GetFileName(filePath);
-        var fileContent = _filePathService.GetFileContent(filePath);
+        var fileName = filePathService.GetFileName(filePath);
+        var fileContent = filePathService.GetFileContent(filePath);
 
-        var report = _fileAnalyserService.Analyse(fileName, fileContent);
-        _consoleUi.DisplayResults(report, isQuiet);
+        var report = fileAnalyserService.Analyse(fileName, fileContent);
+        consoleUi.DisplayResults(report, isQuiet);
     }
 }

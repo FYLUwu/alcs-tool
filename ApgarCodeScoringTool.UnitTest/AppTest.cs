@@ -1,68 +1,138 @@
 ﻿using ApgarCodeScoringTool.Models;
 using ApgarCodeScoringTool.Services;
 using ApgarCodeScoringTool.UI;
-using AwesomeAssertions;
 using Moq;
 
-namespace ApgarCodeScoringTool.UnitTest;
+namespace ApgarCodeScoringTool.Tests;
 
 [TestFixture]
-public class AppTest
+public class AppTests
 {
-    private Mock<IFileAnalyserService> _fileAnalyserService;
-    private Mock<IConsoleUi> _consoleUi;
-    private Mock<IFilePathService> _filePathService;
-    private Mock<IDirectoryService> _directoryService;
-
-    private App _sut;
-
     [SetUp]
-    public void Setup()
+    public void SetUp()
     {
         _fileAnalyserService = new Mock<IFileAnalyserService>();
         _consoleUi = new Mock<IConsoleUi>();
         _filePathService = new Mock<IFilePathService>();
         _directoryService = new Mock<IDirectoryService>();
 
-        _sut = new App(_fileAnalyserService.Object, _consoleUi.Object, _filePathService.Object,
+        _app = new App(
+            _fileAnalyserService.Object,
+            _consoleUi.Object,
+            _filePathService.Object,
             _directoryService.Object);
+    }
 
-        _filePathService.Setup(x => x.GetFileName(It.IsAny<string>())).Returns("fileName");
-        _filePathService.Setup(x => x.GetFileContent(It.IsAny<string>())).Returns("fileContent");
-        _directoryService.Setup(x => x.GetAllFilesInDirectory(It.IsAny<string[]>())).Returns(["file1"]);
+    private Mock<IFileAnalyserService> _fileAnalyserService;
+    private Mock<IConsoleUi> _consoleUi;
+    private Mock<IFilePathService> _filePathService;
+    private Mock<IDirectoryService> _directoryService;
+    private App _app;
 
-        _fileAnalyserService.Setup(x => x.Analyse(It.IsAny<string>(), It.IsAny<string>()))
-            .Returns(new Mock<AnalysisReport>().Object);
+    [Test]
+    public void Run_WithASingleFile_AnalysesAndDisplaysThatFile()
+    {
+        var folderPath = @"C:\some\folder";
+        var filePath = @"C:\some\folder\MyClass.cs";
+        var fileName = "MyClass.cs";
+        var fileContent = "public class MyClass {}";
+        var report = new AnalysisReport
+            { FileName = "fileName", SingleResults = [new AnalyserResult { AnalyserName = "analyserName" }] };
+
+        _directoryService
+            .Setup(d => d.GetAllFilesInDirectory(folderPath))
+            .Returns([filePath]);
+
+        _filePathService
+            .Setup(f => f.GetFileName(filePath))
+            .Returns(fileName);
+
+        _filePathService
+            .Setup(f => f.GetFileContent(filePath))
+            .Returns(fileContent);
+
+        _fileAnalyserService
+            .Setup(a => a.Analyse(fileName, fileContent))
+            .Returns(report);
+
+        _app.Run(folderPath, false);
+
+        _consoleUi.Verify(ui => ui.DisplayResults(report, false), Times.Once);
     }
 
     [Test]
-    public void Run_OnSuccessWithDirectoryToAnalyse_CallsCorrectMethod()
+    public void Run_WithMultipleFiles_AnalysesAndDisplaysEachFile()
     {
-        string[] args = [@"data\"];
+        var folderPath = @"C:\some\folder";
+        var files = new[]
+        {
+            (@"C:\some\folder\Foo.cs", "Foo.cs", "public class Foo {}"),
+            (@"C:\some\folder\Bar.cs", "Bar.cs", "public class Bar {}")
+        };
 
-        _sut.Run(args);
+        _directoryService
+            .Setup(d => d.GetAllFilesInDirectory(folderPath))
+            .Returns(files.Select(f => f.Item1).ToArray());
 
-        _consoleUi.Verify(x => x.DisplayResults(It.IsAny<AnalysisReport>()), Times.Once);
+        foreach (var (path, name, content) in files)
+        {
+            _filePathService.Setup(f => f.GetFileName(path)).Returns(name);
+            _filePathService.Setup(f => f.GetFileContent(path)).Returns(content);
+            _fileAnalyserService.Setup(a => a.Analyse(name, content)).Returns(new AnalysisReport
+                { FileName = "fileName", SingleResults = [new AnalyserResult { AnalyserName = "analyserName" }] });
+        }
+
+        _app.Run(folderPath, false);
+
+        _consoleUi.Verify(ui => ui.DisplayResults(It.IsAny<AnalysisReport>(), false), Times.Exactly(2));
     }
 
     [Test]
-    public void Run_OnSuccessWithSingleFileToAnalyse_CallsCorrectMethod()
+    public void Run_WhenDirectoryServiceThrows_DisplaysTheError()
     {
-        string[] args = ["data.cs"];
+        var folderPath = @"C:\missing\folder";
+        var exception = new DirectoryNotFoundException("Folder not found");
 
-        _sut.Run(args);
+        _directoryService
+            .Setup(d => d.GetAllFilesInDirectory(folderPath))
+            .Throws(exception);
 
-        _consoleUi.Verify(x => x.DisplayResults(It.IsAny<AnalysisReport>()), Times.Once);
+        _app.Run(folderPath, false);
+
+        _consoleUi.Verify(ui => ui.DisplayError(exception), Times.Once);
     }
 
     [Test]
-    public void Run_OnException_HandlesException()
+    public void Run_WhenIsQuietIsTrue_PassesQuietFlagThroughToDisplay()
     {
-        _filePathService.Setup(x => x.GetFileName(It.IsAny<string>())).Throws<Exception>();
+        var folderPath = @"C:\some\folder";
+        var filePath = @"C:\some\folder\MyClass.cs";
+        var report = new AnalysisReport
+            { FileName = "fileName", SingleResults = [new AnalyserResult { AnalyserName = "analyserName" }] };
+        ;
 
-        var act = () => _sut.Run(It.IsAny<string[]>());
+        _directoryService
+            .Setup(d => d.GetAllFilesInDirectory(folderPath))
+            .Returns([filePath]);
 
-        act.Should().NotThrow();
-        _consoleUi.Verify(x => x.DisplayError(It.IsAny<Exception>()), Times.Once);
+        _filePathService.Setup(f => f.GetFileName(filePath)).Returns("MyClass.cs");
+        _filePathService.Setup(f => f.GetFileContent(filePath)).Returns("public class MyClass {}");
+        _fileAnalyserService.Setup(a => a.Analyse(It.IsAny<string>(), It.IsAny<string>())).Returns(report);
+
+        _app.Run(folderPath, true);
+
+        _consoleUi.Verify(ui => ui.DisplayResults(report, true), Times.Once);
+    }
+
+    [Test]
+    public void Run_WithAnEmptyDirectory_DisplaysNothing()
+    {
+        _directoryService
+            .Setup(d => d.GetAllFilesInDirectory(It.IsAny<string>()))
+            .Returns([]);
+
+        _app.Run(@"C:\empty\folder", false);
+
+        _consoleUi.Verify(ui => ui.DisplayResults(It.IsAny<AnalysisReport>(), It.IsAny<bool>()), Times.Never);
     }
 }
