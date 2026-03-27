@@ -24,7 +24,8 @@ public class App(
 
     private void ProcessFiles(string filePath, bool isQuiet)
     {
-        var allDirectoryFiles = directoryService.GetAllFilesInDirectory(filePath);
+        var allDirectoryFiles = directoryService.GetAllFilesInDirectory(filePath)
+            .Where(f => f.EndsWith(".cs", StringComparison.OrdinalIgnoreCase));
 
         foreach (var path in allDirectoryFiles)
         {
