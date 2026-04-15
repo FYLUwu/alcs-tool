@@ -1,6 +1,7 @@
 ﻿using System.CommandLine;
 using ApgarCodeScoringTool.Analysers;
 using ApgarCodeScoringTool.Builders;
+using ApgarCodeScoringTool.Models;
 using ApgarCodeScoringTool.Services;
 using ApgarCodeScoringTool.UI;
 using Microsoft.Extensions.DependencyInjection;
@@ -30,12 +31,18 @@ public abstract class Program
             var parsedFilePath = parseResult.GetValue(filePath);
             var parsedQuietOption = parseResult.GetValue(quietOption);
 
+            parsedFilePath = parsedFilePath is "." or null or ""
+                ? Directory.GetCurrentDirectory()
+                : parsedFilePath;
+
+            var options = new AppOptions(parsedFilePath, parsedQuietOption);
+
             var host = Host.CreateDefaultBuilder()
                 .ConfigureServices((_, services) => { ConfigureServices(services); })
                 .Build();
 
             var app = host.Services.GetRequiredService<IApp>();
-            app.Run(parsedFilePath!, parsedQuietOption);
+            app.Run(options);
 
             return 0;
         });

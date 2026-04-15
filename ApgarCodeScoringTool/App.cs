@@ -1,4 +1,5 @@
-﻿using ApgarCodeScoringTool.Services;
+﻿using ApgarCodeScoringTool.Models;
+using ApgarCodeScoringTool.Services;
 using ApgarCodeScoringTool.UI;
 
 namespace ApgarCodeScoringTool;
@@ -10,11 +11,11 @@ public class App(
     IDirectoryService directoryService)
     : IApp
 {
-    public void Run(string filePath, bool isQuiet)
+    public void Run(AppOptions options)
     {
         try
         {
-            ProcessFiles(filePath, isQuiet);
+            ProcessFiles(options);
         }
         catch (Exception exception)
         {
@@ -22,23 +23,23 @@ public class App(
         }
     }
 
-    private void ProcessFiles(string filePath, bool isQuiet)
+    private void ProcessFiles(AppOptions options)
     {
-        var allDirectoryFiles = directoryService.GetAllFilesInDirectory(filePath)
+        var allDirectoryFiles = directoryService.GetAllFilesInDirectory(options.filePath)
             .Where(f => f.EndsWith(".cs", StringComparison.OrdinalIgnoreCase));
 
         foreach (var path in allDirectoryFiles)
         {
-            ProcessFile(path, isQuiet);
+            ProcessFile(options);
         }
     }
 
-    private void ProcessFile(string filePath, bool isQuiet)
+    private void ProcessFile(AppOptions options)
     {
-        var fileName = filePathService.GetFileName(filePath);
-        var fileContent = filePathService.GetFileContent(filePath);
+        var fileName = filePathService.GetFileName(options.filePath);
+        var fileContent = filePathService.GetFileContent(options.filePath);
 
         var report = fileAnalyserService.Analyse(fileName, fileContent);
-        consoleUi.DisplayResults(report, isQuiet);
+        consoleUi.DisplayResults(report, options.isQuiet);
     }
 }
